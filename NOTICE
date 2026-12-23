@@ -1,0 +1,78 @@
+NOTICE — Ferramentas da Reforma Tributária
+=========================================
+
+Código próprio
+--------------
+O código-fonte e a documentação própria deste repositório são de
+Samuel Marques Pinheiro da Silva e estão sob a licença MIT (arquivo
+LICENSE).
+
+Dados oficiais de terceiros
+---------------------------
+As bases em server/data/ derivam de fontes oficiais públicas, cada uma
+na sua licença; a MIT deste repositório não relicencia esses dados:
+
+1. Calculadora de Tributos da Receita Federal do Brasil
+   (repositório ReceitaFederal/calculadora-rtc-regime-regular,
+   versão 1.7.3, commit 0d4b073da96db8d015e50736d1552bbc7623224e,
+   publicada sob MIT pela Portaria Cotec nº 342/2026, sem efeito
+   vinculante ou normativo). As tabelas de anexos da LC 214/2025,
+   vínculos NCM e a tabela cClassTrib/CST do Informe Técnico
+   2025.002 v1.71 em server/data/bases/ foram geradas a partir das
+   migrações dessa calculadora. Aviso MIT integral reproduzido abaixo.
+
+2. Anexo VIII — Tabela de Correlação LC 116 x NBS, documentação
+   técnica RTC do Portal da NFS-e (v1.02.00, 26/10/2026), material
+   preliminar e não vinculante, licenciado sob Creative Commons
+   Atribuição-SemDerivações 3.0 (CC BY-ND 3.0). Por causa da cláusula
+   SemDerivações, o JSON derivado dessa correlação NÃO é distribuído
+   neste repositório: quem usa baixa a planilha oficial e gera a base
+   na própria máquina com server/scripts/gerar-base-servicos.py
+   (passo a passo em docs/base-de-servicos.md). Atribuição da fonte:
+   Portal da NFS-e / documentação técnica RTC, Anexo VIII v1.02.00,
+   CC BY-ND 3.0 (https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR).
+   O Anexo B (Lista de Serviço Nacional e NBS 2.0, v1.01) do mesmo
+   portal, usado como join opcional pelo gerador, segue a mesma
+   atribuição.
+
+3. NCM vigente do Siscomex Classif (Resolução Gecex nº 948/2026),
+   usada para validar existência e descrição de códigos de 8 dígitos.
+
+4. Textos e códigos da LC 214/2025 (com a LC 227/2026), da LC 116/2003
+   e demais normas citadas: atos oficiais, citados com fundamento em
+   cada resultado.
+
+Camadas próprias de curadoria (server/data/bases/curadoria-*.json e os
+textos de orientação) são do autor e seguem a MIT, separadas dos dados
+oficiais acima.
+
+Dependências
+------------
+Cliente: React, ReactDOM e lucide-react (MIT); Vite, TypeScript e
+plugin React (MIT) só para compilar. Servidor: nenhuma dependência,
+só a biblioteca padrão do Node.js. Os avisos de licença de cada pacote
+acompanham o pacote instalado (node_modules).
+
+Aviso MIT da Calculadora de Tributos da RFB (integral)
+------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Receita Federal do Brasil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

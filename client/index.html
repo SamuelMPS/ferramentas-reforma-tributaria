@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ferramentas da Reforma Tributária — ferramenta educacional local</title>
+    <meta
+      name="description"
+      content="Ferramenta educacional gratuita e de código aberto, rodando na sua máquina: código do serviço na Reforma, nota recusada, pessoa física, NCM e calculadoras de tributos, imóveis e contratos. IBS e CBS começam a cobrar em 01/03/2027. Não é parecer fiscal."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/icone-ferramentas.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0c4a5a" />
+    <script>
+      try {
+        var t = localStorage.getItem('ferramentas_reforma_theme_preference') || 'light';
+        var dark = t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

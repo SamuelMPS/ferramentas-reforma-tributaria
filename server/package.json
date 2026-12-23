@@ -1,0 +1,17 @@
+{
+  "name": "ferramentas-reforma-server",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Servidor local das Ferramentas da Reforma Tributária: só biblioteca padrão do Node (node:http + node:sqlite), sem dependências.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verificar-bases": "node scripts/verificar-bases.mjs",
+    "backup": "node scripts/backup-db.mjs",
+    "restore": "node scripts/restore-db.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

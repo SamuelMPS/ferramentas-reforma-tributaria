@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "1.0.0",
+  "municipios": [
+    {
+      "codigoIbge": "3205309",
+      "nome": "Vitória",
+      "uf": "ES",
+      "baseLegal": "Lei Municipal 6.075/2003",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "VIX_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "VIX_TI",
+          "categoria": "TI / Tecnologia",
+          "aliquotaPercent": 2.0,
+          "observacao": "Desenvolvimento de software, análise de sistemas e suporte técnico"
+        },
+        {
+          "id": "VIX_SAUDE_COWORKING",
+          "categoria": "Saúde / Coworking",
+          "aliquotaPercent": 2.5,
+          "observacao": "Serviços de saúde e espaços de coworking incentivados"
+        },
+        {
+          "id": "VIX_ESPECIFICOS",
+          "categoria": "Serviços Específicos",
+          "aliquotaPercent": 3.0,
+          "observacao": "Demais serviços com alíquota intermediária prevista em lei"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3205200",
+      "nome": "Vila Velha",
+      "uf": "ES",
+      "baseLegal": "Lei Municipal 4.127/2003",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "VV_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "VV_INFORMATICA",
+          "categoria": "Informática / Sistemas",
+          "aliquotaPercent": 2.0,
+          "observacao": "Desenvolvimento e licenciamento de sistemas e informática"
+        },
+        {
+          "id": "VV_INCENTIVADOS_2_5",
+          "categoria": "Serviços Incentivados (2,50%)",
+          "aliquotaPercent": 2.5,
+          "observacao": "Atividades incentivadas enquadradas na faixa de 2,50%"
+        },
+        {
+          "id": "VV_INCENTIVADOS_3_0",
+          "categoria": "Serviços Incentivados (3,00%)",
+          "aliquotaPercent": 3.0,
+          "observacao": "Atividades incentivadas enquadradas na faixa de 3,00%"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3205002",
+      "nome": "Serra",
+      "uf": "ES",
+      "baseLegal": "Lei Municipal 3.833/2011 e Lei 5.400/2021",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "SERRA_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "SERRA_TI_EVENTOS",
+          "categoria": "TI (1.01-1.09) / Eventos / Hospedagem",
+          "aliquotaPercent": 3.0,
+          "observacao": "Subitens 1.01 a 1.09, eventos e hospedagem"
+        },
+        {
+          "id": "SERRA_REPR_GRAFICAS",
+          "categoria": "Representação Comercial / Gráficas",
+          "aliquotaPercent": 2.0,
+          "observacao": "Representação comercial e serviços gráficos"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3201902",
+      "nome": "Domingos Martins",
+      "uf": "ES",
+      "baseLegal": "Lei Complementar Municipal 41/2017",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "DM_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "DM_TI",
+          "categoria": "TI / Programação",
+          "aliquotaPercent": 2.0,
+          "observacao": "Serviços de tecnologia da informação e programação"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1200401",
+      "nome": "Rio Branco",
+      "uf": "AC",
+      "baseLegal": "Lei Complementar Municipal 1.508/2003 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "RBR_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1600303",
+      "nome": "Macapá",
+      "uf": "AP",
+      "baseLegal": "Lei Complementar Municipal 144/2021 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "MCP_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1302603",
+      "nome": "Manaus",
+      "uf": "AM",
+      "baseLegal": "Lei Municipal 2.833/2021",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "MAO_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "MAO_INCENTIVADOS_2",
+          "categoria": "Saúde (4.02/4.03) / Ensino Regular / Hospedagem / Gráfica",
+          "aliquotaPercent": 2.0,
+          "observacao": "Anexo II da Lei 2.833/2021 (inclui transporte especial)"
+        },
+        {
+          "id": "MAO_FINANC_CORRET",
+          "categoria": "Agenciamento / Corretagem Câmbio e Seguros",
+          "aliquotaPercent": 3.0,
+          "observacao": "Subitem 10.01 parcial (Anexo II, item 5)"
+        },
+        {
+          "id": "MAO_TRANSP_COLETIVO",
+          "categoria": "Transporte Público Coletivo Municipal (16.01)",
+          "aliquotaPercent": 0.01,
+          "observacao": "Art. 15, §1º e Anexo II, item 9 (concessão/permissão)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1501402",
+      "nome": "Belém",
+      "uf": "PA",
+      "baseLegal": "Lei Municipal 7.056/1977 (alterada pela Lei 10.250/2025)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "BEL_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota geral confirmada; eventuais alíquotas reduzidas dependem de conferência na consolidação pós-Lei 10.250/2025."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1100205",
+      "nome": "Porto Velho",
+      "uf": "RO",
+      "baseLegal": "Lei Complementar Municipal 878/2021 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "PVH_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1400100",
+      "nome": "Boa Vista",
+      "uf": "RR",
+      "baseLegal": "Lei Complementar Municipal 1.223/2009 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "BVB_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "1721000",
+      "nome": "Palmas",
+      "uf": "TO",
+      "baseLegal": "Lei Complementar Municipal 285/2013 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "PMW_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2704302",
+      "nome": "Maceió",
+      "uf": "AL",
+      "baseLegal": "Lei Municipal 6.685/2017 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "MCZ_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2927408",
+      "nome": "Salvador",
+      "uf": "BA",
+      "baseLegal": "Lei Municipal 7.186/2006 (Anexo III / Decreto 41.304/2025)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "SSA_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (Cód. 28.0)"
+        },
+        {
+          "id": "SSA_SAUDE_CINEMA",
+          "categoria": "Saúde (item 4, exceto planos) / Cinema fora de shopping",
+          "aliquotaPercent": 3.0,
+          "observacao": "Anexo III/2026 (Cód. 2.0 e 15.1)"
+        },
+        {
+          "id": "SSA_INCENTIVADOS_2",
+          "categoria": "Transporte Coletivo / SUS / Pré-escolar / Call Center / Cooperativas",
+          "aliquotaPercent": 2.0,
+          "observacao": "Anexo III/2026 (inclui zonas incentivadas Renova Centro e Parque Tecnológico)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2304400",
+      "nome": "Fortaleza",
+      "uf": "CE",
+      "baseLegal": "Lei Complementar Municipal 159/2013 (art. 245, LC 367/2023)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "FOR_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "FOR_REDUZIDA_2",
+          "categoria": "Ensino Regular / Planos de Saúde / Vigilância / Transporte Municipal",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 245, I (8.01, 4.22/4.23, 11.02/11.03, 13.04, 16.01/16.02)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2111300",
+      "nome": "São Luís",
+      "uf": "MA",
+      "baseLegal": "Lei Municipal 6.289/2017 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "SLZ_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2507507",
+      "nome": "João Pessoa",
+      "uf": "PB",
+      "baseLegal": "Lei Complementar Municipal 53/2008 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "JPA_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2611606",
+      "nome": "Recife",
+      "uf": "PE",
+      "baseLegal": "Lei Municipal 15.563/1991 (art. 116)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "REC_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (art. 116, V)"
+        },
+        {
+          "id": "REC_SAUDE_2",
+          "categoria": "Saúde (4.02 exames/imagem, SUS e urgência 24h)",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 116, I e §1º"
+        },
+        {
+          "id": "REC_EDUC_BASICA",
+          "categoria": "Educação (Pré-escolar, Fundamental e Médio)",
+          "aliquotaPercent": 3.0,
+          "observacao": "Art. 116, §4º"
+        },
+        {
+          "id": "REC_SAUDE_COOP_4",
+          "categoria": "Saúde (4.03/4.04/4.06/4.11) / Cooperativas",
+          "aliquotaPercent": 4.0,
+          "observacao": "Art. 116, II-IV"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2211001",
+      "nome": "Teresina",
+      "uf": "PI",
+      "baseLegal": "Lei Complementar Municipal 4.974/2016 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "THE_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2408102",
+      "nome": "Natal",
+      "uf": "RN",
+      "baseLegal": "Lei Municipal 3.882/1989 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "NAT_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; eventual redução setorial depende de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "2800308",
+      "nome": "Aracaju",
+      "uf": "SE",
+      "baseLegal": "Lei Municipal 1.547/1989 (CTM)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "AJU_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços"
+        },
+        {
+          "id": "AJU_INCENTIVADOS_2",
+          "categoria": "TI (item 1) / Saúde (4.03.02) / Call Center (17.02)",
+          "aliquotaPercent": 2.0,
+          "observacao": "LCs 118/2012, 120/2013, 123/2013 e 183/2022"
+        },
+        {
+          "id": "AJU_TRANSP_COLETIVO",
+          "categoria": "Transporte Coletivo Municipal (16.01)",
+          "aliquotaPercent": 0.0,
+          "observacao": "LC 107/2012 e alterações"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "5208707",
+      "nome": "Goiânia",
+      "uf": "GO",
+      "baseLegal": "Lei Complementar Municipal 344/2021 (art. 226)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "GYN_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (art. 226, §1º, VIII)"
+        },
+        {
+          "id": "GYN_INCENTIVADOS_2",
+          "categoria": "TI (item 1) / Hotelaria / Eventos / Franquia / Transporte Coletivo",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 226, §1º, I-V (inclui call center, fulfillment e corretagem)"
+        },
+        {
+          "id": "GYN_SAUDE",
+          "categoria": "Saúde (4.01, 4.02, 4.03, 4.19)",
+          "aliquotaPercent": 3.5,
+          "observacao": "Art. 226, §1º, VI (2% se faturada a institutos oficiais de previdência)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "5103403",
+      "nome": "Cuiabá",
+      "uf": "MT",
+      "baseLegal": "Lei Complementar Municipal 43/1997 (Tabela I, LC 594/2025)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "CGB_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; demais faixas dependem de conferência na Tabela I consolidada pós-LC 594/2025."
+        },
+        {
+          "id": "CGB_ITEM_03",
+          "categoria": "Ensino Regular / Hospitais, Clínicas e Laboratórios / Planos / Hotéis",
+          "aliquotaPercent": 3.0,
+          "observacao": "Item 03 da Tabela I (LC 594/2025, art. 21; inclui representação comercial)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "5002704",
+      "nome": "Campo Grande",
+      "uf": "MS",
+      "baseLegal": "Lei Complementar Municipal 59/2003 (Tabela I, LC 511/2023)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "CGR_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (Tabela I, item 6)"
+        },
+        {
+          "id": "CGR_EAD_FRANQUIA",
+          "categoria": "Educação a Distância (EaD) / Franquia",
+          "aliquotaPercent": 2.0,
+          "observacao": "Tabela I, itens 4 e 5"
+        },
+        {
+          "id": "CGR_AUTONOMO",
+          "categoria": "Profissionais Autônomos (quando por alíquota)",
+          "aliquotaPercent": 3.0,
+          "observacao": "Tabela I, item 3"
+        },
+        {
+          "id": "CGR_ENSINO_INTERNACAO",
+          "categoria": "Cursos Reconhecidos (MEC/CEE) / Internação Hospitalar Própria",
+          "aliquotaPercent": 4.0,
+          "observacao": "Tabela I, itens 1 e 2"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "5300108",
+      "nome": "Brasília",
+      "uf": "DF",
+      "baseLegal": "Decreto DF 25.508/2005 (RISS, art. 38) e LC DF 963/2020",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "BSB_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (RISS, art. 38, II)"
+        },
+        {
+          "id": "BSB_REDUZIDA_2",
+          "categoria": "Saúde / Educação / Construção (7.02-7.05) / TI / Franquia",
+          "aliquotaPercent": 2.0,
+          "observacao": "RISS, art. 38, I e LC 963/2020"
+        },
+        {
+          "id": "BSB_HOSPEDAGEM",
+          "categoria": "Hospedagem (Hotéis / Albergues / Pensões por CNAE)",
+          "aliquotaPercent": 3.0,
+          "observacao": "RISS, art. 38, I-A (Decretos 44.560/2023 e 46.458/2024)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3106200",
+      "nome": "Belo Horizonte",
+      "uf": "MG",
+      "baseLegal": "Lei Municipal 8.725/2003 (art. 14)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "BHZ_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; faixas reduzidas dependem de conferência na lei local consolidada."
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3304557",
+      "nome": "Rio de Janeiro",
+      "uf": "RJ",
+      "baseLegal": "Lei Municipal 691/1984 (CTM, art. 33)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "RIO_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (art. 33, I)"
+        },
+        {
+          "id": "RIO_CONSTRUCAO_PUB",
+          "categoria": "Construção Civil / Engenharia / Publicidade Internet / Logística Petróleo",
+          "aliquotaPercent": 3.0,
+          "observacao": "Art. 33, II, itens 1, 3 e 21"
+        },
+        {
+          "id": "RIO_REDUZIDA_2",
+          "categoria": "Saúde com Internação / Transporte Coletivo / ISS Tech / Leasing / Franquia",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 33, II (hipóteses fechadas listadas)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "3550308",
+      "nome": "São Paulo",
+      "uf": "SP",
+      "baseLegal": "Lei Municipal 13.701/2003 (art. 16)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "SAO_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (art. 16, IV)"
+        },
+        {
+          "id": "SAO_TI",
+          "categoria": "Tecnologia / Informática (exceto 1.09) / Inserção Publicidade",
+          "aliquotaPercent": 2.9,
+          "observacao": "Art. 16, III (item 1 exceto 1.09 e subitem 17.24)"
+        },
+        {
+          "id": "SAO_FEIRAS",
+          "categoria": "Stands e Organização de Feiras (3.02 / 17.09)",
+          "aliquotaPercent": 2.5,
+          "observacao": "Art. 16, II"
+        },
+        {
+          "id": "SAO_REDUZIDA_2",
+          "categoria": "Saúde / Ensino Regular / Streaming (1.09) / Transporte Municipal / Franquia",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 16, I (rol específico da Lei 13.701/2003)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "4106902",
+      "nome": "Curitiba",
+      "uf": "PR",
+      "baseLegal": "Lei Complementar Municipal 40/2001 (art. 4º)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "CWB_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (art. 4º, IV)"
+        },
+        {
+          "id": "CWB_SAUDE_HOSP",
+          "categoria": "Hospitais / Prontos-Socorros / Operadoras de Saúde",
+          "aliquotaPercent": 4.0,
+          "observacao": "Art. 4º, III"
+        },
+        {
+          "id": "CWB_LIMPEZA_VIG",
+          "categoria": "Limpeza / Vigilância / Corretagem Seguros / Repr. Comercial / Gráfica",
+          "aliquotaPercent": 2.5,
+          "observacao": "Art. 4º, II"
+        },
+        {
+          "id": "CWB_EDUC_TRANSP_EVENTOS",
+          "categoria": "Ensino Básico / Transporte Coletivo / Leasing / Eventos / Tecnoparque",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 4º, I e LC 64/2007 (Tecnoparque)"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "4314902",
+      "nome": "Porto Alegre",
+      "uf": "RS",
+      "baseLegal": "Lei Complementar Municipal 7/1973 (Tabela XII, LC 966/2022)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "POA_GERAL",
+          "categoria": "Geral",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota padrão geral de serviços (não previstos na Tabela XII)"
+        },
+        {
+          "id": "POA_EDUC_REGULAR",
+          "categoria": "Ensino Regular (8.01)",
+          "aliquotaPercent": 4.0,
+          "observacao": "Tabela XII (vigente até 31/12/2036)"
+        },
+        {
+          "id": "POA_PLANOS_SAUDE",
+          "categoria": "Planos de Saúde (4.22/4.23)",
+          "aliquotaPercent": 3.5,
+          "observacao": "Tabela XII"
+        },
+        {
+          "id": "POA_FRANQUIA_PUB",
+          "categoria": "Franquia (17.08) / Publicidade (17.06)",
+          "aliquotaPercent": 3.0,
+          "observacao": "Tabela XII"
+        },
+        {
+          "id": "POA_CONSTRUCAO_VIG",
+          "categoria": "Construção (7.02/7.05) / Vigilância / Limpeza / Lotação",
+          "aliquotaPercent": 2.5,
+          "observacao": "Tabela XII (LC 998/2023)"
+        },
+        {
+          "id": "POA_REDUZIDA_2",
+          "categoria": "TI (exceto 1.03) / Saúde (4.01-4.21) / Financeiro (15.01/15.06/15.14/15.15) / Eventos",
+          "aliquotaPercent": 2.0,
+          "observacao": "Tabela XII e LC 995/2023"
+        }
+      ]
+    },
+    {
+      "codigoIbge": "4205407",
+      "nome": "Florianópolis",
+      "uf": "SC",
+      "baseLegal": "Lei Complementar Municipal 007/1997 (art. 256, LC 698/2020)",
+      "aliquotaPadraoPercent": 5.0,
+      "opcoes": [
+        {
+          "id": "FLN_GERAL",
+          "categoria": "Geral (Modal)",
+          "aliquotaPercent": 5.0,
+          "observacao": "Alíquota modal de referência; faixas intermediárias dependem de conferência no art. 256 consolidado."
+        },
+        {
+          "id": "FLN_REDUZIDA_2",
+          "categoria": "TI (item 1) / Saúde (item 4) / Ensino Regular (8.01) / Transporte (item 16) / Eventos",
+          "aliquotaPercent": 2.0,
+          "observacao": "Art. 256, I (LC 698/2020; inclui corretagem 10.05)"
+        }
+      ]
+    }
+  ]
+}

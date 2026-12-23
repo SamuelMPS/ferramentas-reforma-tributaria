@@ -1,0 +1,1859 @@
+{
+ "schemaVersion": "1.0.0",
+ "fonte": "capítulos da NCM (navegação) + LC 214/2025; capítulo NÃO decide redução — tratamento só pela NCM de 8 dígitos na base NCM x LC 214 v2026.12.22",
+ "capitulos": [
+  {
+   "secaoRomana": "I",
+   "nomeSecao": "Animais vivos e produtos do reino animal",
+   "capitulo": "01",
+   "nomeCapitulo": "Animais vivos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "boi vivo",
+    "frango vivo",
+    "suino",
+    "ovino"
+   ],
+   "notaTecnica": "Capítulo 01 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "I",
+   "nomeSecao": "Animais vivos e produtos do reino animal",
+   "capitulo": "02",
+   "nomeCapitulo": "Carnes e miudezas, comestíveis",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "carne bovina",
+    "frango",
+    "suino",
+    "bife",
+    "file"
+   ],
+   "notaTecnica": "Capítulo 02 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "I",
+   "nomeSecao": "Animais vivos e produtos do reino animal",
+   "capitulo": "03",
+   "nomeCapitulo": "Peixes e crustáceos, moluscos e outros invertebrados aquáticos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tilapia",
+    "salmao",
+    "peixe",
+    "camarao",
+    "bacalhau"
+   ],
+   "notaTecnica": "Capítulo 03 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "I",
+   "nomeSecao": "Animais vivos e produtos do reino animal",
+   "capitulo": "04",
+   "nomeCapitulo": "Leite e laticínios; ovos de aves; mel natural",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "leite",
+    "queijo",
+    "manteiga",
+    "ovos",
+    "iogurte",
+    "mel"
+   ],
+   "notaTecnica": "Capítulo 04 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "I",
+   "nomeSecao": "Animais vivos e produtos do reino animal",
+   "capitulo": "05",
+   "nomeCapitulo": "Outros produtos de origem animal",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cerdas",
+    "tripas",
+    "ossos",
+    "semen bovino"
+   ],
+   "notaTecnica": "Capítulo 05 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "06",
+   "nomeCapitulo": "Plantas vivas e produtos de floricultura",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "mudas",
+    "flores",
+    "plantas",
+    "sementes ornamentais"
+   ],
+   "notaTecnica": "Capítulo 06 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "07",
+   "nomeCapitulo": "Produtos hortícolas, plantas, raízes e tubérculos, comestíveis",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "batata",
+    "cebola",
+    "tomate",
+    "alface",
+    "feijao",
+    "mandioca"
+   ],
+   "notaTecnica": "Capítulo 07 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "08",
+   "nomeCapitulo": "Frutas; cascas de cítricos e de melões",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "banana",
+    "maca",
+    "laranja",
+    "uva",
+    "mamao",
+    "limao"
+   ],
+   "notaTecnica": "Capítulo 08 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "09",
+   "nomeCapitulo": "Café, chá, mate e especiarias",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cafe",
+    "erva mate",
+    "cha",
+    "pimenta",
+    "canela"
+   ],
+   "notaTecnica": "Capítulo 09 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "10",
+   "nomeCapitulo": "Cereais",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "arroz",
+    "milho",
+    "trigo",
+    "aveia",
+    "sorgo"
+   ],
+   "notaTecnica": "Capítulo 10 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "11",
+   "nomeCapitulo": "Produtos da indústria de moagem; malte; amidos e féculas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "farinha de trigo",
+    "farinha de mandioca",
+    "fuba",
+    "amido",
+    "tapioca"
+   ],
+   "notaTecnica": "Capítulo 11 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "12",
+   "nomeCapitulo": "Sementes e frutos oleaginosos; grãos, sementes e frutos diversos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "soja",
+    "semente",
+    "amendoim",
+    "linhaca",
+    "feno"
+   ],
+   "notaTecnica": "Capítulo 12 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "13",
+   "nomeCapitulo": "Gomas, resinas e outros sucos e extratos vegetais",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "agar",
+    "goma arabica",
+    "extrato vegetal",
+    "pectina"
+   ],
+   "notaTecnica": "Capítulo 13 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "II",
+   "nomeSecao": "Produtos do reino vegetal",
+   "capitulo": "14",
+   "nomeCapitulo": "Matérias para entrançar e outros produtos de origem vegetal",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "bambu",
+    "palha",
+    "vime",
+    "ratan"
+   ],
+   "notaTecnica": "Capítulo 14 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "III",
+   "nomeSecao": "Gorduras e óleos animais, vegetais ou microbianos; ceras",
+   "capitulo": "15",
+   "nomeCapitulo": "Gorduras e óleos animais, vegetais ou microbianos; ceras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "oleo de soja",
+    "azeite",
+    "margarina",
+    "banha",
+    "oleo de coco"
+   ],
+   "notaTecnica": "Capítulo 15 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "16",
+   "nomeCapitulo": "Preparações de carne, de peixes ou de crustáceos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "salsicha",
+    "presunto",
+    "atum em lata",
+    "sardinha",
+    "hamburguer"
+   ],
+   "notaTecnica": "Capítulo 16 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "17",
+   "nomeCapitulo": "Açúcares e produtos de confeitaria",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "acucar",
+    "melaco",
+    "chocolate branco",
+    "balas"
+   ],
+   "notaTecnica": "Capítulo 17 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "18",
+   "nomeCapitulo": "Cacau e suas preparações",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cacau em po",
+    "chocolate",
+    "achocolatado"
+   ],
+   "notaTecnica": "Capítulo 18 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "19",
+   "nomeCapitulo": "Preparações à base de cereais, farinhas, amidos, féculas ou leite",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "pao frances",
+    "macarrao",
+    "biscoito",
+    "massa",
+    "bolo"
+   ],
+   "notaTecnica": "Capítulo 19 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "20",
+   "nomeCapitulo": "Preparações de produtos hortícolas, de frutas ou de outras partes de plantas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "extrato de tomate",
+    "suco natural",
+    "azeitona",
+    "geleia",
+    "milho em conserva"
+   ],
+   "notaTecnica": "Capítulo 20 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "21",
+   "nomeCapitulo": "Preparações alimentícias diversas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fermento",
+    "molho",
+    "sorvete",
+    "suplemento",
+    "caldo"
+   ],
+   "notaTecnica": "Capítulo 21 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "22",
+   "nomeCapitulo": "Bebidas, líquidos alcoólicos e vinagres",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "refrigerante",
+    "cerveja",
+    "vinho",
+    "agua mineral",
+    "destilado"
+   ],
+   "notaTecnica": "Capítulo 22 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "23",
+   "nomeCapitulo": "Resíduos e desperdícios das indústrias alimentares; alimentos para animais",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "racao animal",
+    "farelo de soja",
+    "suplemento bovino"
+   ],
+   "notaTecnica": "Capítulo 23 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IV",
+   "nomeSecao": "Produtos das indústrias alimentares; bebidas, líquidos alcoólicos e vinagres; tabaco",
+   "capitulo": "24",
+   "nomeCapitulo": "Tabaco e seus sucedâneos manufaturados; cigarros eletrônicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cigarro",
+    "charuto",
+    "tabaco",
+    "fumo"
+   ],
+   "notaTecnica": "Capítulo 24 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "V",
+   "nomeSecao": "Produtos minerais",
+   "capitulo": "25",
+   "nomeCapitulo": "Sal; enxofre; terras e pedras; gesso, cal e cimento",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "sal de cozinha",
+    "cimento",
+    "areia",
+    "brita",
+    "cal",
+    "gesso"
+   ],
+   "notaTecnica": "Capítulo 25 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "V",
+   "nomeSecao": "Produtos minerais",
+   "capitulo": "26",
+   "nomeCapitulo": "Minérios, escórias e cinzas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "minerio de ferro",
+    "bauxita",
+    "manganes",
+    "ouro bruto"
+   ],
+   "notaTecnica": "Capítulo 26 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "V",
+   "nomeSecao": "Produtos minerais",
+   "capitulo": "27",
+   "nomeCapitulo": "Combustíveis minerais, óleos minerais e produtos da sua destilação",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "gasolina",
+    "diesel",
+    "etanol",
+    "glp",
+    "oleo lubrificante",
+    "querosene"
+   ],
+   "notaTecnica": "Capítulo 27 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "28",
+   "nomeCapitulo": "Produtos químicos inorgânicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "acido sulfurico",
+    "soda caustica",
+    "amonia",
+    "cloro"
+   ],
+   "notaTecnica": "Capítulo 28 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "29",
+   "nomeCapitulo": "Produtos químicos orgânicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "alcool etilico",
+    "acetona",
+    "principio ativo",
+    "solvente"
+   ],
+   "notaTecnica": "Capítulo 29 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "30",
+   "nomeCapitulo": "Produtos farmacêuticos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "medicamento",
+    "remedio",
+    "vacina",
+    "insulina",
+    "antibiotico"
+   ],
+   "notaTecnica": "Capítulo 30 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "31",
+   "nomeCapitulo": "Adubos (fertilizantes)",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "ureia",
+    "npk",
+    "adubo",
+    "fertilizante",
+    "fosfato"
+   ],
+   "notaTecnica": "Capítulo 31 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "32",
+   "nomeCapitulo": "Extratos tanantes e tintórios; tintas e vernizes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tinta imobiliaria",
+    "verniz",
+    "pigmento",
+    "corante"
+   ],
+   "notaTecnica": "Capítulo 32 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "33",
+   "nomeCapitulo": "Óleos essenciais e resinoides; produtos de perfumaria ou de toucador",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "pasta de dente",
+    "sabonete",
+    "perfume",
+    "shampoo",
+    "maquiagem"
+   ],
+   "notaTecnica": "Capítulo 33 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "34",
+   "nomeCapitulo": "Sabões, agentes orgânicos de superfície, preparações para lavagem, ceras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "sabao em po",
+    "detergente",
+    "agua sanitaria",
+    "desinfetante"
+   ],
+   "notaTecnica": "Capítulo 34 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "35",
+   "nomeCapitulo": "Matérias albuminoides; produtos à base de amidos; colas; enzimas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cola",
+    "adesivo",
+    "enzima",
+    "gelatina"
+   ],
+   "notaTecnica": "Capítulo 35 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "36",
+   "nomeCapitulo": "Pólvoras e explosivos; artigos de pirotecnia; fósforos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fogos de artificio",
+    "fosforo",
+    "explosivo"
+   ],
+   "notaTecnica": "Capítulo 36 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "37",
+   "nomeCapitulo": "Produtos para fotografia e cinematografia",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "filme fotografico",
+    "chapa raio x",
+    "revelador"
+   ],
+   "notaTecnica": "Capítulo 37 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VI",
+   "nomeSecao": "Produtos das indústrias químicas ou das indústrias conexas",
+   "capitulo": "38",
+   "nomeCapitulo": "Produtos diversos das indústrias químicas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "herbicida",
+    "inseticida",
+    "fungicida",
+    "alcool gel",
+    "reagente"
+   ],
+   "notaTecnica": "Capítulo 38 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VII",
+   "nomeSecao": "Plástico e suas obras; borracha e suas obras",
+   "capitulo": "39",
+   "nomeCapitulo": "Plástico e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "embalagem plastica",
+    "tubo pvc",
+    "sacola",
+    "pote",
+    "filme stretch"
+   ],
+   "notaTecnica": "Capítulo 39 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VII",
+   "nomeSecao": "Plástico e suas obras; borracha e suas obras",
+   "capitulo": "40",
+   "nomeCapitulo": "Borracha e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "pneu",
+    "camara de ar",
+    "luva cirurgica",
+    "mangueira"
+   ],
+   "notaTecnica": "Capítulo 40 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VIII",
+   "nomeSecao": "Peles, couros, peleteria e obras destas matérias; artigos de viagem e bolsas",
+   "capitulo": "41",
+   "nomeCapitulo": "Peles, exceto a peleteria, e couros",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "couro bovino",
+    "pele curtida"
+   ],
+   "notaTecnica": "Capítulo 41 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VIII",
+   "nomeSecao": "Peles, couros, peleteria e obras destas matérias; artigos de viagem e bolsas",
+   "capitulo": "42",
+   "nomeCapitulo": "Obras de couro; artigos de correeiro ou de seleiro; artigos de viagem e bolsas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "bolsa",
+    "mochila",
+    "mala",
+    "carteira",
+    "cinto"
+   ],
+   "notaTecnica": "Capítulo 42 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "VIII",
+   "nomeSecao": "Peles, couros, peleteria e obras destas matérias; artigos de viagem e bolsas",
+   "capitulo": "43",
+   "nomeCapitulo": "Peleteria e suas obras; peleteria artificial",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "peleteria",
+    "casaco de pele sintetica"
+   ],
+   "notaTecnica": "Capítulo 43 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IX",
+   "nomeSecao": "Madeira, carvão vegetal e obras de madeira; cortiça; obras de espartaria ou de cestaria",
+   "capitulo": "44",
+   "nomeCapitulo": "Madeira, carvão vegetal e obras de madeira",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tabua",
+    "compensado",
+    "mdf",
+    "carvao vegetal",
+    "pallet"
+   ],
+   "notaTecnica": "Capítulo 44 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IX",
+   "nomeSecao": "Madeira, carvão vegetal e obras de madeira; cortiça; obras de espartaria ou de cestaria",
+   "capitulo": "45",
+   "nomeCapitulo": "Cortiça e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "rolha de cortica",
+    "painel de cortica"
+   ],
+   "notaTecnica": "Capítulo 45 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "IX",
+   "nomeSecao": "Madeira, carvão vegetal e obras de madeira; cortiça; obras de espartaria ou de cestaria",
+   "capitulo": "46",
+   "nomeCapitulo": "Obras de espartaria ou de cestaria",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "cesto de vime",
+    "esteira de palha"
+   ],
+   "notaTecnica": "Capítulo 46 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "X",
+   "nomeSecao": "Pastas de madeira ou de outras matérias fibrosas celulósicas; papel, cartão e suas obras",
+   "capitulo": "47",
+   "nomeCapitulo": "Pastas de madeira ou de outras matérias fibrosas celulósicas; papel reciclado",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "celulose",
+    "apara de papel",
+    "papel reciclado"
+   ],
+   "notaTecnica": "Capítulo 47 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "X",
+   "nomeSecao": "Pastas de madeira ou de outras matérias fibrosas celulósicas; papel, cartão e suas obras",
+   "capitulo": "48",
+   "nomeCapitulo": "Papel e cartão; obras de pasta de celulose, de papel ou de cartão",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "papel a4",
+    "caixa de papelao",
+    "papel higienico",
+    "caderno"
+   ],
+   "notaTecnica": "Capítulo 48 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "X",
+   "nomeSecao": "Pastas de madeira ou de outras matérias fibrosas celulósicas; papel, cartão e suas obras",
+   "capitulo": "49",
+   "nomeCapitulo": "Livros, jornais, gravuras e outros produtos das indústrias gráficas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "livro",
+    "jornal",
+    "revista",
+    "apostila",
+    "ebook fisico"
+   ],
+   "notaTecnica": "Capítulo 49 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "50",
+   "nomeCapitulo": "Seda",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fio de seda",
+    "tecido de seda"
+   ],
+   "notaTecnica": "Capítulo 50 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "51",
+   "nomeCapitulo": "Lã, pelos finos ou grosseiros; fios e tecidos de crina",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fio de la",
+    "tecido de la"
+   ],
+   "notaTecnica": "Capítulo 51 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "52",
+   "nomeCapitulo": "Algodão",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "algodao em pluma",
+    "fio de algodao",
+    "jeans",
+    "brim"
+   ],
+   "notaTecnica": "Capítulo 52 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "53",
+   "nomeCapitulo": "Outras fibras têxteis vegetais; fios de papel e tecidos de fios de papel",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "linho",
+    "juta",
+    "sisal",
+    "canhamo"
+   ],
+   "notaTecnica": "Capítulo 53 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "54",
+   "nomeCapitulo": "Filamentos sintéticos ou artificiais",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "poliester",
+    "nylon",
+    "elastano",
+    "viscose"
+   ],
+   "notaTecnica": "Capítulo 54 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "55",
+   "nomeCapitulo": "Fibras sintéticas ou artificiais, descontínuas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fibra acrilica",
+    "fio poliester"
+   ],
+   "notaTecnica": "Capítulo 55 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "56",
+   "nomeCapitulo": "Pastas (ouates), feltros e falsos tecidos; cordéis e cordas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tnt",
+    "feltro",
+    "corda",
+    "barbante",
+    "algodao hidrofilo"
+   ],
+   "notaTecnica": "Capítulo 56 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "57",
+   "nomeCapitulo": "Tapetes e outros revestimentos para pavimentos, de matérias têxteis",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tapete",
+    "carpete",
+    "capacho"
+   ],
+   "notaTecnica": "Capítulo 57 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "58",
+   "nomeCapitulo": "Tecidos especiais; tecidos tufados; rendas; tapeçarias; bordados",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "renda",
+    "bordado",
+    "fita",
+    "veludo"
+   ],
+   "notaTecnica": "Capítulo 58 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "59",
+   "nomeCapitulo": "Tecidos impregnados, revestidos, recobertos ou estratificados",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "lona",
+    "courvin",
+    "tecido tecnico"
+   ],
+   "notaTecnica": "Capítulo 59 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "60",
+   "nomeCapitulo": "Tecidos de malha",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "malha",
+    "suplex",
+    "moletom em rolo"
+   ],
+   "notaTecnica": "Capítulo 60 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "61",
+   "nomeCapitulo": "Vestuário e seus acessórios, de malha",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "camiseta",
+    "cueca",
+    "meia",
+    "vestido de malha",
+    "moletom"
+   ],
+   "notaTecnica": "Capítulo 61 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "62",
+   "nomeCapitulo": "Vestuário e seus acessórios, exceto de malha",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "calca jeans",
+    "camisa social",
+    "terno",
+    "jaqueta"
+   ],
+   "notaTecnica": "Capítulo 62 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XI",
+   "nomeSecao": "Matérias têxteis e suas obras",
+   "capitulo": "63",
+   "nomeCapitulo": "Outros artefatos têxteis confeccionados; sortidos; roupas usadas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "lencol",
+    "toalha de banho",
+    "cortina",
+    "cobertor",
+    "mascara"
+   ],
+   "notaTecnica": "Capítulo 63 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XII",
+   "nomeSecao": "Calçados, chapéus e artigos de uso semelhante, guarda-chuvas, flores artificiais",
+   "capitulo": "64",
+   "nomeCapitulo": "Calçados, polainas e artigos semelhantes; suas partes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tenis",
+    "sapato",
+    "sandalia",
+    "bota",
+    "chinelo"
+   ],
+   "notaTecnica": "Capítulo 64 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XII",
+   "nomeSecao": "Calçados, chapéus e artigos de uso semelhante, guarda-chuvas, flores artificiais",
+   "capitulo": "65",
+   "nomeCapitulo": "Chapéus e artigos de uso semelhante, e suas partes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "bone",
+    "chapeu",
+    "capacete"
+   ],
+   "notaTecnica": "Capítulo 65 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XII",
+   "nomeSecao": "Calçados, chapéus e artigos de uso semelhante, guarda-chuvas, flores artificiais",
+   "capitulo": "66",
+   "nomeCapitulo": "Guarda-chuvas, sombrinhas, guarda-sóis, bengalas e chicotes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "guarda-chuva",
+    "guarda-sol",
+    "bengala"
+   ],
+   "notaTecnica": "Capítulo 66 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XII",
+   "nomeSecao": "Calçados, chapéus e artigos de uso semelhante, guarda-chuvas, flores artificiais",
+   "capitulo": "67",
+   "nomeCapitulo": "Penas e penugem preparadas; flores artificiais; obras de cabelo",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "flor artificial",
+    "peruca",
+    "aplique de cabelo"
+   ],
+   "notaTecnica": "Capítulo 67 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XIII",
+   "nomeSecao": "Obras de pedra, gesso, cimento, amianto, mica; produtos cerâmicos; vidro e suas obras",
+   "capitulo": "68",
+   "nomeCapitulo": "Obras de pedra, gesso, cimento, amianto, mica ou matérias semelhantes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "granito",
+    "marmore",
+    "bloco de concreto",
+    "lixa",
+    "placa de gesso"
+   ],
+   "notaTecnica": "Capítulo 68 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XIII",
+   "nomeSecao": "Obras de pedra, gesso, cimento, amianto, mica; produtos cerâmicos; vidro e suas obras",
+   "capitulo": "69",
+   "nomeCapitulo": "Produtos cerâmicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "piso ceramico",
+    "porcelanato",
+    "tijolo",
+    "telha",
+    "vaso sanitario"
+   ],
+   "notaTecnica": "Capítulo 69 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XIII",
+   "nomeSecao": "Obras de pedra, gesso, cimento, amianto, mica; produtos cerâmicos; vidro e suas obras",
+   "capitulo": "70",
+   "nomeCapitulo": "Vidro e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "vidro temperado",
+    "espelho",
+    "garrafa de vidro",
+    "para-brisa"
+   ],
+   "notaTecnica": "Capítulo 70 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XIV",
+   "nomeSecao": "Pérolas naturais ou cultivadas, pedras preciosas, metais preciosos, bijuterias e moedas",
+   "capitulo": "71",
+   "nomeCapitulo": "Pérolas, pedras preciosas, metais preciosos, bijuterias e moedas",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "ouro",
+    "prata",
+    "anel",
+    "bijuteria",
+    "diamante"
+   ],
+   "notaTecnica": "Capítulo 71 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "72",
+   "nomeCapitulo": "Ferro fundido, ferro e aço",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "vergalhao",
+    "chapa de aco",
+    "barra de ferro",
+    "sucata"
+   ],
+   "notaTecnica": "Capítulo 72 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "73",
+   "nomeCapitulo": "Obras de ferro fundido, ferro ou aço",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "parafuso",
+    "tubo de aco",
+    "estrutura metalica",
+    "prego",
+    "panela"
+   ],
+   "notaTecnica": "Capítulo 73 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "74",
+   "nomeCapitulo": "Cobre e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fio de cobre",
+    "tubo de cobre",
+    "conexao de latao"
+   ],
+   "notaTecnica": "Capítulo 74 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "75",
+   "nomeCapitulo": "Níquel e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "chapa de niquel",
+    "barra de niquel"
+   ],
+   "notaTecnica": "Capítulo 75 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "76",
+   "nomeCapitulo": "Alumínio e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "perfil de aluminio",
+    "latinha",
+    "telha de aluminio",
+    "papel aluminio"
+   ],
+   "notaTecnica": "Capítulo 76 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "77",
+   "nomeCapitulo": "Capítulo reservado para uso futuro no Sistema Harmonizado (SH)",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "reservado",
+    "sem uso",
+    "sistema harmonizado"
+   ],
+   "notaTecnica": "Capítulo 77 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "78",
+   "nomeCapitulo": "Chumbo e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "lingote de chumbo",
+    "tubo de chumbo"
+   ],
+   "notaTecnica": "Capítulo 78 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "79",
+   "nomeCapitulo": "Zinco e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "chapa de zinco",
+    "anodo de zinco"
+   ],
+   "notaTecnica": "Capítulo 79 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "80",
+   "nomeCapitulo": "Estanho e suas obras",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "solda de estanho",
+    "barra de estanho"
+   ],
+   "notaTecnica": "Capítulo 80 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "81",
+   "nomeCapitulo": "Outros metais comuns; ceramais (cermets); obras dessas matérias",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "tungstenio",
+    "titanio",
+    "niobio"
+   ],
+   "notaTecnica": "Capítulo 81 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "82",
+   "nomeCapitulo": "Ferramentas, artigos de cutelaria e talheres, de metais comuns",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "martelo",
+    "chave de fenda",
+    "faca",
+    "talher",
+    "broca"
+   ],
+   "notaTecnica": "Capítulo 82 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XV",
+   "nomeSecao": "Metais comuns e suas obras",
+   "capitulo": "83",
+   "nomeCapitulo": "Obras diversas de metais comuns",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "fechadura",
+    "cadeado",
+    "dobradica",
+    "cofre"
+   ],
+   "notaTecnica": "Capítulo 83 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVI",
+   "nomeSecao": "Máquinas e aparelhos, material elétrico e suas partes; aparelhos de gravação ou reprodução",
+   "capitulo": "84",
+   "nomeCapitulo": "Reatores nucleares, caldeiras, máquinas, aparelhos e instrumentos mecânicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "notebook",
+    "computador",
+    "impressora",
+    "motor",
+    "geladeira",
+    "ar condicionado"
+   ],
+   "notaTecnica": "Capítulo 84 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVI",
+   "nomeSecao": "Máquinas e aparelhos, material elétrico e suas partes; aparelhos de gravação ou reprodução",
+   "capitulo": "85",
+   "nomeCapitulo": "Máquinas, aparelhos e materiais elétricos; aparelhos de som e TV",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "celular",
+    "smartphone",
+    "televisao",
+    "cabo eletrico",
+    "bateria",
+    "placa solar"
+   ],
+   "notaTecnica": "Capítulo 85 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVII",
+   "nomeSecao": "Material de transporte",
+   "capitulo": "86",
+   "nomeCapitulo": "Veículos e material para vias férreas ou semelhantes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "locomotiva",
+    "vagao",
+    "conteiner"
+   ],
+   "notaTecnica": "Capítulo 86 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVII",
+   "nomeSecao": "Material de transporte",
+   "capitulo": "87",
+   "nomeCapitulo": "Veículos automóveis, tratores, ciclos e outros veículos terrestres",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "carro",
+    "moto",
+    "caminhao",
+    "trator",
+    "bicicleta",
+    "autopeças"
+   ],
+   "notaTecnica": "Capítulo 87 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVII",
+   "nomeSecao": "Material de transporte",
+   "capitulo": "88",
+   "nomeCapitulo": "Aeronaves e aparelhos espaciais, e suas partes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "aviao",
+    "helicoptero",
+    "drone"
+   ],
+   "notaTecnica": "Capítulo 88 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVII",
+   "nomeSecao": "Material de transporte",
+   "capitulo": "89",
+   "nomeCapitulo": "Embarcações e estruturas flutuantes",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": true,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "lancha",
+    "iate",
+    "barco",
+    "jet ski"
+   ],
+   "notaTecnica": "Capítulo 89 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto. Há prefixos deste capítulo na camada do Imposto Seletivo (Anexo XVII), avaliada à parte.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVIII",
+   "nomeSecao": "Instrumentos e aparelhos de óptica, fotografia, precisão, médico-cirúrgicos; relógios; música",
+   "capitulo": "90",
+   "nomeCapitulo": "Instrumentos e aparelhos de óptica, fotografia, precisão, médico-cirúrgicos",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "oculos",
+    "aparelho medico",
+    "estetoscopio",
+    "cadeira de rodas",
+    "tomografo"
+   ],
+   "notaTecnica": "Capítulo 90 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVIII",
+   "nomeSecao": "Instrumentos e aparelhos de óptica, fotografia, precisão, médico-cirúrgicos; relógios; música",
+   "capitulo": "91",
+   "nomeCapitulo": "Artigos de relojoaria",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "relogio de pulso",
+    "smartwatch",
+    "despertador"
+   ],
+   "notaTecnica": "Capítulo 91 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XVIII",
+   "nomeSecao": "Instrumentos e aparelhos de óptica, fotografia, precisão, médico-cirúrgicos; relógios; música",
+   "capitulo": "92",
+   "nomeCapitulo": "Instrumentos musicais; suas partes e acessórios",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "violao",
+    "guitarra",
+    "piano",
+    "bateria musical"
+   ],
+   "notaTecnica": "Capítulo 92 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XIX",
+   "nomeSecao": "Armas e munições; suas partes e acessórios",
+   "capitulo": "93",
+   "nomeCapitulo": "Armas e munições; suas partes e acessórios",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "arma",
+    "municao",
+    "pistola"
+   ],
+   "notaTecnica": "Capítulo 93 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XX",
+   "nomeSecao": "Mercadorias e produtos diversos",
+   "capitulo": "94",
+   "nomeCapitulo": "Móveis; mobiliário médico-cirúrgico; colchões; aparelhos de iluminação",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "sofa",
+    "mesa",
+    "cadeira",
+    "colchao",
+    "luminaria",
+    "led"
+   ],
+   "notaTecnica": "Capítulo 94 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XX",
+   "nomeSecao": "Mercadorias e produtos diversos",
+   "capitulo": "95",
+   "nomeCapitulo": "Brinquedos, jogos, artigos para divertimento ou para esporte",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "brinquedo",
+    "videogame",
+    "bola",
+    "raquete",
+    "bicicleta infantil"
+   ],
+   "notaTecnica": "Capítulo 95 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XX",
+   "nomeSecao": "Mercadorias e produtos diversos",
+   "capitulo": "96",
+   "nomeCapitulo": "Obras diversas (canetas, escovas, absorventes, fraldas, isqueiros)",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "absorvente",
+    "fralda",
+    "escova de dente",
+    "caneta",
+    "ziper"
+   ],
+   "notaTecnica": "Capítulo 96 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  },
+  {
+   "secaoRomana": "XXI",
+   "nomeSecao": "Objetos de arte, de coleção e antiguidades",
+   "capitulo": "97",
+   "nomeCapitulo": "Objetos de arte, de coleção e antiguidades",
+   "enquadramentoLc214": "DEPENDE_NCM_8DIGITOS",
+   "sujeitoImpostoSeletivo": false,
+   "cstSugerido": null,
+   "cClassTribSugerido": null,
+   "reducaoPercent": null,
+   "exemplosPopulares": [
+    "quadro antigo",
+    "escultura",
+    "selo de colecao",
+    "antiguidade"
+   ],
+   "notaTecnica": "Capítulo 97 não decide redução nem alíquota zero: dentro dele há itens com tratamentos diferentes. Consulte a NCM completa de 8 dígitos do produto.",
+   "requerConfirmacaoNcm8Digitos": true
+  }
+ ]
+}

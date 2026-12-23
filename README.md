@@ -1,0 +1,196 @@
+# Ferramentas da Reforma Tributária
+
+A cobrança de IBS e CBS começa em **01/03/2027**. Até lá, quem emite
+nota precisa saber qual código usar para cada serviço e produto, o
+que fazer quando a nota é recusada e se pessoa física que aluga ou
+vende imóvel vira contribuinte. As respostas estão espalhadas na
+LC 214/2025, nos anexos dela e em tabelas técnicas de órgãos
+diferentes.
+
+Este repositório junta essas consultas e calculadoras numa
+ferramenta educacional gratuita, de código aberto, que roda só na
+sua máquina: sem conta, sem e-mail, sem chave e sem enviar dado para
+fora. Cada resultado mostra o fundamento e a versão da fonte. Quando
+o código sozinho não decide, a tela diz isso em vez de chutar.
+
+As frentes, nomeadas pelo que fazem:
+
+- **Bases oficiais**: tabelas versionadas com manifesto e hash
+  (NCM × LC 214/2025, cClassTrib/CST) em `server/data/bases/`, mais a
+  correlação LC 116 × NBS gerada localmente (abaixo).
+- **Motor tributário**: cálculo do sistema atual × Reforma,
+  Simples puro × híbrido, imóveis e consulta fiscal.
+- **Contratos públicos**: reequilíbrio de contrato na Reforma
+  (Lei 14.133/2021, BDI, redutor nas compras públicas).
+- **Reclassificação LC 116 × NBS**, **nota recusada**,
+  **pessoa física** (art. 251) e **consultar NCM**: as quatro
+  consultas diretas descritas em "O que faz".
+
+> **Não é parecer fiscal.** O resultado é apoio ao estudo e à
+> simulação, com fundamento e fonte na tela. Não substitui contador,
+> advogado nem a legislação vigente, e não garante classificação:
+> descrição, comprador e condições decidem o enquadramento.
+
+## Como rodar
+
+Pré-requisito: Node.js 22.5 ou mais novo.
+
+```bash
+git clone https://github.com/SamuelMPS/ferramentas-reforma-tributaria.git
+cd ferramentas-reforma-tributaria
+npm start
+```
+
+Na primeira vez, o comando instala as dependências da tela e compila
+(precisa de rede só nessa instalação). Depois abre em
+<http://localhost:3001>, escutando só em 127.0.0.1. Nas próximas
+vezes sobe direto, sem rede; se o código mudou desde a última vez
+(por exemplo, depois de um `git pull`), ele recompila sozinho.
+
+Opções:
+
+- `PORT=3002 npm start` — outra porta local. Expor na rede não é
+  opção: a ferramenta não tem conta nem senha, então `HOST` fora do
+  loopback é recusado.
+- `FERRAMENTAS_REFORMA_SEM_HISTORICO=1 npm start` — não guarda nada: empresas e
+  histórico ficam só em memória e somem ao fechar.
+- Sem essa opção, empresas/cenários e histórico ficam num arquivo
+  SQLite local (`server/storage/ferramentas-reforma-tributaria.sqlite`), que é seu e pode
+  ser apagado a qualquer momento.
+
+## O que faz
+
+Quatro consultas:
+
+- **Reclassificação LC 116 × NBS** (`/reclassificar`): item da LC 116, NBS,
+  cIndOp, CST e cClassTrib da correlação oficial, com fundamento e
+  redução. Depende da base de serviços gerada localmente (ver abaixo).
+- **Nota recusada** (`/nota-recusada`): traduz códigos de rejeição
+  como o E160 e diz o próximo passo. Código desconhecido é declarado
+  desconhecido, não inventado.
+- **Pessoa física: locação e venda de imóvel** (`/pessoa-fisica`): locador/vendedor vira
+  contribuinte de IBS/CBS? (LC 214/2025, art. 251). Faltou resposta, o
+  resultado fica inconclusivo — nada é presumido.
+- **Consultar NCM** (`/consultar-ncm`): produto nos anexos da
+  LC 214/2025, com redução, alíquota zero e exceções; quando o código
+  sozinho não decide, a tela diz isso e pergunta.
+
+Calculadoras:
+
+- **Motor tributário**: sistema atual × Reforma (2026–2033), Simples puro ×
+  híbrido em 2027, espécie de serviço e produto resolvidos contra as
+  bases no servidor (percentual nunca vem do navegador), imóveis e
+  consulta fiscal.
+- **Contratos públicos**: reequilíbrio de contrato na Reforma
+  (Lei 14.133/2021, BDI com referência do TCU, redutor de 39,7% nas
+  compras da administração direta, autarquias e fundações, memória de
+  cálculo). É uma tela própria na navegação (`/contratos`); o campo de
+  CBS/IBS por fora existe para o caso que não é contrato público de
+  2027, declarado na tela.
+- **Empresa local** (opcional): cenário com regime, município e
+  faturamento de 12 meses salvo nesta máquina para alimentar os
+  cálculos. Confira os dados na tela Empresa antes de simular: os
+  valores iniciais do formulário são ponto de partida, não afirmação
+  sobre a sua empresa.
+
+## Base de serviços: gerada na sua máquina
+
+A correlação LC 116 × NBS é o Anexo VIII do Portal da NFS-e, material
+preliminar e não vinculante, licenciado sob **CC BY-ND 3.0**. Por
+causa da cláusula SemDerivações, o arquivo derivado **não é
+distribuído** neste repositório. Você baixa a planilha oficial
+(v1.02.00, 26/10/2026) e gera a base localmente:
+
+```bash
+python3 -m pip install openpyxl
+python3 server/scripts/gerar-base-servicos.py \
+  --anexo-viii /caminho/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx
+npm start
+```
+
+Link direto da planilha, Anexo B opcional e conferência das
+contagens em [docs/base-de-servicos.md](docs/base-de-servicos.md).
+Sem a base gerada — ou com a base corrompida — a consulta de código
+do serviço e o seletor de espécie da calculadora avisam na tela, com
+os passos acima, e nenhum código é sugerido. Todo o resto funciona.
+
+## O que não faz (limites declarados)
+
+- Não emite nota, não assina XML, não fala com emissor, prefeitura
+  nem Receita. Não guarda dado em nuvem porque não há nuvem.
+- Não decide pelo código sozinho: **Imposto Seletivo, Zona Franca de
+  Manaus, monofásico e RTS** aparecem como não decidíveis.
+  **Medicamento com alíquota zero nunca é automático.**
+- Há **vínculos em quarentena** (código sugerido pela fonte mas não
+  aceito no documento) e **divergências de contagem** entre a lei e a
+  Calculadora da RFB, registrados no manifesto das bases; a tela
+  mostra a quarentena quando ela afeta o resultado.
+- **Imóveis fora do RET**: IRPJ e CSLL não entram no total da
+  calculadora de imóveis (o aviso aparece no resultado).
+- Alíquota de ano futuro é **estimativa de referência** quando a
+  norma ainda não fixou o valor; a tela rotula quando é estimativa.
+- Premissa não é presumida: crédito, RBT12, enquadramento e condição
+  de redução só entram se você informar/confirmar.
+- As bases têm a versão da fonte declarada em cada resultado. Fonte
+  nova (lei, informe técnico, anexo) só entra quando alguém atualizar
+  o repositório; confira a versão na tela antes de confiar.
+
+## Fontes (com versão)
+
+- LC 214/2025 (com a LC 227/2026), anexos de bens e regras de
+  transição; LC 116/2003 para itens de serviço.
+- Tabela cClassTrib/CST do Informe Técnico 2025.002 **v1.71**
+  (30/10/2026): 173 códigos, 170 vigentes, 18 CST.
+- Base NCM × LC 214 **v2026.12.22**: 906 vínculos, 444 prefixos, 72
+  exceções, 10.516 NCM vigentes, 2 vínculos em quarentena. Gerada das
+  tabelas da Calculadora de Tributos da RFB **1.7.3** (código aberto
+  MIT, Portaria Cotec nº 342/2026, sem efeito vinculante) após todas
+  as migrações, e da NCM vigente do Siscomex Classif (Resolução Gecex
+  nº 948/2026). Manifesto com hash SHA-256 de cada base em
+  `server/data/bases/manifesto-bases.json`; geradores em
+  `server/scripts/`.
+- Correlação LC 116 × NBS: Anexo VIII v1.02.00 (26/10/2026) do Portal
+  da NFS-e, CC BY-ND 3.0, gerada localmente (acima). Na versão
+  conferida são 997 pares, 209 itens e 731 NBS.
+
+## Testes
+
+Casos-ouro fiscais e de base rodam como testes, sem rede:
+
+```bash
+npm test              # servidor (motor, bases, API local) + cliente
+npm run test:e2e      # quatro portas e calculadoras por HTTP local
+npm run test:visual   # opcional: renderiza as telas num Chromium local
+npm run verificar-bases
+```
+
+O `test:e2e` compila a tela antes se ela ainda não existir. O
+`test:visual` precisa de um Chromium instalado (ou `CHROME_BIN`
+apontando para ele) e fica fora do `npm test` por isso; sem Chromium,
+a cobertura é a do E2E por HTTP.
+
+Os testes da base de serviços usam uma fixture sintética mínima (5
+pares escritos à mão), porque a base real não é distribuída; as
+contagens da base real são conferidas pelo gerador na sua máquina.
+
+Dependências: o servidor usa só a biblioteca padrão do Node. A tela
+usa React 18, lucide-react, Vite 6 e TypeScript, nas versões travadas
+em `client/package-lock.json` — não são as mais novas, e atualizar é
+trabalho de manutenção, sem prazo.
+
+## Estado do projeto
+
+Mantido **por hobby, sem suporte** e sem prazo de
+resposta. Não há hospedagem oficial nem canal de atendimento. Fork é
+bem-vindo; quem precisar de garantia, contrate um profissional.
+
+## Licença e autor
+
+Código sob licença **MIT** (arquivo `LICENSE`). Dados oficiais seguem
+as licenças das fontes, com o aviso MIT da Calculadora da RFB
+reproduzido integralmente no `NOTICE`.
+
+Samuel Marques Pinheiro da Silva, auditor fiscal de tributos.
+Ferramenta educacional gratuita, feita para ajudar brasileiros a se
+prepararem para a Reforma. Sem vínculo com órgão público e sem uso de
+dado sigiloso: só lei, fonte oficial pública e conta aberta.

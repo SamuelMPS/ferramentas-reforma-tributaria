@@ -1,0 +1,18 @@
+{
+  "description": "Ferramenta educacional gratuita e de código aberto para se preparar para o IBS e a CBS (cobrança a partir de 01/03/2027), rodando localmente, sem conta e sem serviço externo. Não é parecer fiscal.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT",
+  "name": "ferramentas-reforma-tributaria",
+  "scripts": {
+    "build": "npm --prefix client run build",
+    "start": "node scripts/iniciar.mjs",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:e2e": "node test/e2e-local.mjs",
+    "verificar-bases": "npm --prefix server run verificar-bases",
+    "test:visual": "node test/e2e-visual.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

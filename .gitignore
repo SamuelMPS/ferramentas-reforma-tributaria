@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+server/storage/
+# Base de serviços derivada do Anexo VIII (CC BY-ND 3.0): gerada
+# localmente a partir da fonte oficial, nunca versionada nem distribuída.
+server/data/correlacao_lc116_nbs.json
+fontes/
+*.xlsx
+__pycache__/
+.DS_Store
