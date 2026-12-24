@@ -334,9 +334,14 @@ export async function createAppServer({ dbPath, baseServicosPath } = {}) {
           : (current.irpj || 0) + (current.irpjAdicional || 0) + (current.csll || 0);
         const cppMantida = (current.cppAnexoIv || 0) + (current.cppPatronal || 0);
         const difalAtualIntegral = current.difal || 0;
-        // D17: base limpa exclui o ISS DEVIDO (mesmo retido); residual é o a recolher.
-        let tributosPorDentroNaBaseAtual =
-          current.pis + current.cofins + current.icms + difalAtualIntegral + (current.issDevido ?? current.iss);
+        // Base de IBS/CBS: só sai tributo antigo incidente (LC 214/2025,
+        // art. 12, § 2º, V). PIS/COFINS extintos de mar/2027 não deduzem;
+        // ISS devido sai mesmo retido, residual é o a recolher.
+        let tributosExcluidosDaBase = {
+          pis: current.pis, cofins: current.cofins,
+          icms: current.icms + difalAtualIntegral,
+          iss: current.issDevido ?? current.iss
+        };
         let dasResidualSimples = 0;
         const isSimples = regimeOrigem === 'SIMPLES_NACIONAL' && Boolean(current.simplesDetails);
         let pisCofinsAtualIntegral = current.pis + current.cofins;
@@ -349,11 +354,11 @@ export async function createAppServer({ dbPath, baseServicosPath } = {}) {
           meiAno = current.meiDetails || calculateMei({ ano, mes });
           dasResidualSimples = meiAno.totalDas;
           pisCofinsAtualIntegral = 0; icmsAtualIntegral = 0; issAtualIntegral = 0;
-          tributosPorDentroNaBaseAtual = 0;
+          tributosExcluidosDaBase = null;
         } else if (regimeOrigem === 'IMUNE_ISENTA' && current.entidade?.imuneCbsIbs) {
           regimeSemCbsIbsPorFora = true;
           pisCofinsAtualIntegral = 0; icmsAtualIntegral = 0; issAtualIntegral = 0;
-          tributosPorDentroNaBaseAtual = 0;
+          tributosExcluidosDaBase = null;
         }
         const nano = regimeOrigem === 'PESSOA_FISICA' && current.pfDetails?.nano?.nano === true;
         let reform;
@@ -412,7 +417,7 @@ export async function createAppServer({ dbPath, baseServicosPath } = {}) {
                   nanoempreendedor: nano,
                   ano, mes, aplicarTrava265: body.reform?.aplicarTrava265 === true,
                   baseCalculo: body.reform?.baseCalculo ?? current.faturamentoTotal,
-                  baseCalculoIsPorDentro: true, tributosPorDentroNaBaseAtual, regimeOrigem,
+                  tributosExcluidosDaBase, regimeOrigem,
                   pisCofinsAtualIntegral, icmsAtualIntegral, difalAtualIntegral, issAtualIntegral,
                   ipiAtualIntegral: current.ipi || 0,
                   dasResidualSimples, irpjCsllMantidos,

@@ -15,14 +15,15 @@ test('D01 jan-fev/2027 regime atual; CBS/IBS novos so de marco', () => {
   // IRPJ 960 + CSLL 576 = 1.536. Total atual/fev = 3.266.
   const cur = calculateCurrentTax({ regime: 'LUCRO_PRESUMIDO', operationType: 'SERVICO', valorServico: 20000, ufOrigem: 'ES', municipio: 'Vitória', ano: 2027, mes: 2 }, catalogs);
   assert.equal(cur.totalTributos, 3266);
-  const comum = { baseCalculo: 20000, baseCalculoIsPorDentro: true, tributosPorDentroNaBaseAtual: 1730, insumosCreditaveis: 4000, pisCofinsAtualIntegral: 730, issAtualIntegral: 1000, irpjCsllMantidos: 1536, regimeOrigem: 'LUCRO_PRESUMIDO' };
+  const comum = { baseCalculo: 20000, tributosExcluidosDaBase: { iss: 1000, pis: 130, cofins: 600 }, insumosCreditaveis: 4000, pisCofinsAtualIntegral: 730, issAtualIntegral: 1000, irpjCsllMantidos: 1536, regimeOrigem: 'LUCRO_PRESUMIDO' };
   const fev = calculateTransition({ ...comum, ano: 2027, mes: 2 }, rtc);
   assert.equal(fev.cargaTotalTransicao, 3266);
   assert.equal(fev.cbsBruto + fev.ibsTotalBruto, 0);
   assert.ok(fev.observacoesLegais.some((o) => /sem referendo/.test(o)));
   // Marco: base limpa 18.270; CBS 1.900,08 + IBS 18,27 - credito 420 = 1.498,35; +ISS 1.000 +IRPJ/CSLL 1.536 = 4.034,35
   const mar = calculateTransition({ ...comum, ano: 2027, mes: 3 }, rtc);
-  assert.equal(mar.cargaTotalTransicao, 4034.36); // IBS UF/mun arredondados a parte: 9,14+9,14
+  assert.equal(mar.baseLimpaPorFora, 19000); // PIS/COFINS extintos nao deduzem
+  assert.equal(mar.cargaTotalTransicao, 4111);
   assert.ok(mar.observacoesLegais.some((o) => /Resolução do Senado nº 61\/2026/.test(o)));
 });
 
@@ -134,12 +135,12 @@ test('D14 6a faixa Simples 2027-28 e D16 teto ISS 5% na partilha', () => {
 });
 
 test('D17 ISS retido fora da base; D18 IPI residual; D19 PF 2026 sem teste', () => {
-  const comum = { ano: 2027, mes: 3, baseCalculo: 20000, baseCalculoIsPorDentro: true, tributosPorDentroNaBaseAtual: 1730 };
+  const comum = { ano: 2027, mes: 3, baseCalculo: 20000, tributosExcluidosDaBase: { iss: 1000, pis: 130, cofins: 600 } };
   const retido = calculateTransition({ ...comum, issAtualIntegral: 0 }, rtc);
   const naoRetido = calculateTransition({ ...comum, issAtualIntegral: 1000 }, rtc);
-  assert.equal(retido.baseLimpaPorFora, 18270);
-  assert.equal(naoRetido.baseLimpaPorFora, 18270);
-  assert.equal(retido.cargaTotalTransicao, 1918.36);
+  assert.equal(retido.baseLimpaPorFora, 19000);
+  assert.equal(naoRetido.baseLimpaPorFora, 19000);
+  assert.equal(retido.cargaTotalTransicao, 1995);
   assert.equal(calculateTransition({ ano: 2026, baseCalculo: 100000, ipiAtualIntegral: 10000 }, rtc).ipiResidual, 10000);
   assert.equal(calculateTransition({ ano: 2027, mes: 2, baseCalculo: 100000, ipiAtualIntegral: 10000, pisCofinsAtualIntegral: 0 }, rtc).ipiResidual, 10000);
   assert.equal(calculateTransition({ ano: 2027, mes: 3, baseCalculo: 100000, ipiAtualIntegral: 10000 }, rtc).ipiResidual, 0);
@@ -197,7 +198,7 @@ test('QA R3: hibrido 2033 mesma regra (28% sem trava, rotulado), saldo credor, n
   const h = simulate2027({ anoSimulacao: 2033, faturamentoMensal: 20000, anexoSimples: 'ANEXO_III', faixaSimples: 2, aliquotaEfetivaDasPercent: 7.3, insumosComCreditoPercent: 20 }, rtc);
   // 2033: guia restante = DAS 1.460 x (1-49,1%) = 743,14 (fatia ISS tambem sai);
   // base limpa 19.283,14 x 28% = 5.399,29 - credito 1.120 = 4.279,29; total 5.022,43
-  assert.equal(h.cenarioB.cargaTributariaTotal, 5022.43);
+  assert.equal(h.cenarioB.cargaTributariaTotal, 5223.14);
   assert.ok(h.observacoesLegais.some((o) => /meta de 26,5/.test(o)));
   const saldo = calculateTransition({ ano: 2027, mes: 3, baseCalculo: 10000, insumosCreditaveis: 50000 }, rtc);
   assert.equal(saldo.ibsCbsLiquido, 0);

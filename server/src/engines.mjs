@@ -930,10 +930,24 @@ export function calculateTransition(input, rtcTables) {
   if (toNum(input.baseCalculo, 0) < 0) throw new Error('Base de cálculo não pode ser negativa.');
   if (toNum(input.insumosCreditaveis, 0) < 0) throw new Error('Insumos creditáveis não podem ser negativos.');
   const base = maxZero(input.baseCalculo);
-  const baseLimpa = input.baseCalculoIsPorDentro
-    ? maxZero(base - maxZero(input.tributosPorDentroNaBaseAtual))
-    : base;
+  const rateBase = rtcTables.aliquotasTransicao?.[String(ano)];
+  const icmsIssRemBase = janFev27 ? 100 : toNum(rateBase?.icmsIssRemanescentePercent, ano <= 2028 ? 100 : ano === 2033 ? 0 : 100 - (ano - 2028) * 10);
+  const pisCofinsIncidente = janFev27 || ano <= 2026;
+  const excluidos = input.tributosExcluidosDaBase || null;
+  // LC 214/2025, art. 12, § 2º, V: só sai da base o tributo antigo
+  // efetivamente incidente na operação. De mar/2027, PIS/COFINS extintos
+  // não deduzem; ICMS/ISS deduzem na proporção remanescente.
+  const tributosDeduzidos = excluidos
+    ? roundMoney(
+        ((maxZero(excluidos.icms) + maxZero(excluidos.iss)) * icmsIssRemBase) / 100 +
+        (pisCofinsIncidente ? maxZero(excluidos.pis) + maxZero(excluidos.cofins) : 0)
+      )
+    : roundMoney(input.baseCalculoIsPorDentro ? maxZero(input.tributosPorDentroNaBaseAtual) : 0);
+  const baseLimpa = maxZero(base - tributosDeduzidos);
   const observacoesLegais = [];
+  if (!excluidos && tributosDeduzidos > 0 && ano >= 2027 && !janFev27) {
+    observacoesLegais.push('Dedução da base informada como valor único e aplicada como declarada: confira se contém só ICMS/ISS efetivamente incidentes. PIS/COFINS extintos não saem da base de IBS/CBS (LC 214/2025, art. 12, § 2º, V); prefira tributosExcluidosDaBase.');
+  }
   const irpjCsllMantidos = roundMoney(maxZero(input.irpjCsllMantidos));
   const cppMantida = roundMoney(maxZero(input.cppMantida));
   const dasResidual = roundMoney(maxZero(input.dasResidualSimples));
@@ -1090,8 +1104,8 @@ export function calculateTransition(input, rtcTables) {
   const cargaTotalTransicao = sumMoney(ibsCbsLiquido, impostoSeletivo, pisCofinsResidual, icmsResidual, difalResidual, issResidual, ipiResidual, dasResidual, irpjCsllMantidos, cppMantida);
 
   const memoriaCalculo = [];
-  if (input.baseCalculoIsPorDentro && maxZero(input.tributosPorDentroNaBaseAtual) > 0) {
-    memoriaCalculo.push({ label: 'Base limpa (sem tributos por dentro)', tipo: 'base', formula: `${formatBrl(base)} − ${formatBrl(maxZero(input.tributosPorDentroNaBaseAtual))} = ${formatBrl(baseLimpa)}`, valor: roundMoney(baseLimpa) });
+  if (tributosDeduzidos > 0) {
+    memoriaCalculo.push({ label: 'Base de IBS/CBS (sem ICMS/ISS incidentes)', tipo: 'base', formula: `${formatBrl(base)} − ${formatBrl(tributosDeduzidos)} = ${formatBrl(baseLimpa)} (LC 214/2025, art. 12, § 2º, V)`, valor: roundMoney(baseLimpa) });
   }
   const memServico = memoriaServico(input.servicoMeta);
   if (memServico) memoriaCalculo.push(memServico);
@@ -1132,7 +1146,7 @@ export function calculateTransition(input, rtcTables) {
   return {
     ano, mes, janFev2027: janFev27,
     baseCalculo: roundMoney(base), baseLimpaPorFora: roundMoney(baseLimpa),
-    tributosPorDentroDeduzidos: roundMoney(input.baseCalculoIsPorDentro ? maxZero(input.tributosPorDentroNaBaseAtual) : 0),
+    tributosPorDentroDeduzidos: tributosDeduzidos,
     reducaoAplicadaPercent: reducao === null ? null : roundMoney(reducao),
     reducaoIbsAplicadaPercent: roundMoney(reducaoIbs), reducaoCbsAplicadaPercent: roundMoney(reducaoCbs),
     cbsAnoPercent: roundMoney(cbsAnoPercent), ibsAnoPercent: roundMoney(ibsUfAnoPercent + ibsMunAnoPercent), ibsUfAnoPercent: roundMoney(ibsUfAnoPercent), ibsMunAnoPercent: roundMoney(ibsMunAnoPercent),
@@ -1183,10 +1197,12 @@ export function calculateSimplesTransition(input, rtcTables) {
     {
       ano, mes,
       baseCalculo: input.baseCalculo,
-      baseCalculoIsPorDentro: true,
-      tributosPorDentroNaBaseAtual: haCobrancaPorFora
-        ? roundMoney(das * (shareCbs + shareIbs)) + icmsForaDas + issForaDas
-        : 0,
+      tributosExcluidosDaBase: haCobrancaPorFora
+        ? {
+            icms: roundMoney(das * (rep.icms || 0)) + icmsForaDas,
+            iss: roundMoney(das * (rep.iss || 0)) + issForaDas
+          }
+        : null,
       insumosCreditaveis: input.insumosCreditaveis,
       aliquotaCreditoInsumosPercent: input.aliquotaCreditoInsumosPercent,
       reducaoIbsPercent: input.reducaoIbsPercent || 0,

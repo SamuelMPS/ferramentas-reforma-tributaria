@@ -633,8 +633,8 @@ test('D02: Simples fica na guia unica por padrao; hibrido so como opcao (LC 214/
     });
     assert.equal(h.cenarioA.cargaTributariaTotal, 1460);
     assert.equal(h.cenarioA.perdaComercialB2B, 600);
-    assert.equal(h.cenarioB.cargaTributariaTotal, 2815.07);
-    assert.equal(h.diferencaMensalBmenosA, 1355.07);
+    assert.equal(h.cenarioB.cargaTributariaTotal, 2841.29);
+    assert.equal(h.diferencaMensalBmenosA, 1381.29);
     assert.equal(h.melhorOpcao, 'A_POR_DENTRO');
   } finally {
     server.close();
@@ -672,15 +672,15 @@ test('D02: acima do sublimite, CBS fica na guia e so o IBS sai (Res. CGSN 140/20
     // IBS estimado 1,26% + 0,50% = 4.317,37 + 1.713,24 = 6.030,61. Total 69.750 + 16.875 + 6.030,61 = 92.655,61
     const em2029 = await post('/api/calc/comparison', { current, reform: { ano: 2029, baseCalculo: 375000, insumosCreditaveis: 100000 } });
     assert.equal(em2029.reform.cbsBruto, 0);
-    assert.equal(em2029.reform.ibsTotalBruto, 6030.61);
-    assert.equal(em2029.reform.cargaTotalTransicao, 92655.61);
+    assert.equal(em2029.reform.ibsTotalBruto, 6303.01);
+    assert.equal(em2029.reform.cargaTotalTransicao, 92928.01);
 
     // O painel do hibrido usa a mesma conta do resultado principal
     const h = await post('/api/calc/simples-2027', {
       anoSimulacao: 2029, faturamentoMensal: 375000, anexoSimples: 'ANEXO_III', faixaSimples: 6,
       aliquotaEfetivaDasPercent: 18.6, dasMensal: 69750, issForaDas: 18750, acimaSublimite: true
     });
-    assert.equal(h.cenarioA.cargaTributariaTotal, 92655.61);
+    assert.equal(h.cenarioA.cargaTributariaTotal, 92928.01);
   } finally {
     server.close();
     await db.close();
