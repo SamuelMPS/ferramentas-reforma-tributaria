@@ -194,3 +194,8 @@ Samuel Marques Pinheiro da Silva, auditor fiscal de tributos.
 Ferramenta educacional gratuita, feita para ajudar brasileiros a se
 prepararem para a Reforma. Sem vínculo com órgão público e sem uso de
 dado sigiloso: só lei, fonte oficial pública e conta aberta.
+
+
+## Nota de limite — IN RFB 2.356/2026 (2026-12-26)
+
+A partir de 01/01/2027 entram em vigor as regras de retenção na fonte da **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C). Retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência no `motor-tributario-br` (`src/retencao-fonte.mjs`).
