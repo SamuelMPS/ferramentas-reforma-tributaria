@@ -1,30 +1,25 @@
 # Ferramentas da Reforma Tributária
 
-A cobrança de IBS e CBS começa em **01/03/2027**. Até lá, quem emite
-nota precisa saber qual código usar para cada serviço e produto, o
-que fazer quando a nota é recusada e se pessoa física que aluga ou
-vende imóvel vira contribuinte. As respostas estão espalhadas na
-LC 214/2025, nos anexos dela e em tabelas técnicas de órgãos
-diferentes.
+Consultas e calculadoras locais de IBS/CBS para estudo e simulação da
+transição (cobrança a partir de **01/03/2027**), com fundamento, versão
+da fonte e limite declarado em cada resultado. Roda só na sua máquina:
+sem conta, sem e-mail, sem chave e sem enviar dado para fora.
+**Não é cobertura completa da Reforma** — o que não está modelado está
+declarado em [O que não faz](#o-que-não-faz-limites-declarados).
 
-Este repositório junta essas consultas e calculadoras numa
-ferramenta educacional gratuita, de código aberto, que roda só na
-sua máquina: sem conta, sem e-mail, sem chave e sem enviar dado para
-fora. Cada resultado mostra o fundamento e a versão da fonte. Quando
-o código sozinho não decide, a tela diz isso em vez de chutar.
+| Faz | Não faz |
+|---|---|
+| Reclassificação LC 116 × NBS, nota recusada, pessoa física (art. 251) e consulta NCM | Emitir nota, assinar/validar XML ou falar com emissor, prefeitura ou Receita |
+| Motor tributário: atual × Reforma (2026–2033), Simples puro × híbrido 2027, imóveis | Decidir enquadramento pelo código sozinho, nem presumir crédito, RBT12 ou redução |
+| Crédito presumido 2027 declarado (TAC/MEI e produtor rural) e reequilíbrio de contratos públicos | Aplicar arts. 462/463 na calculadora de imóveis (só tabela/teste; ver limites) |
+| Bases oficiais versionadas com manifesto e hash, resolvidas no servidor | Hospedar, guardar dado em nuvem ou prometer manutenção/suporte |
 
-As frentes, nomeadas pelo que fazem:
-
-- **Bases oficiais**: tabelas versionadas com manifesto e hash
-  (NCM × LC 214/2025, cClassTrib/CST) em `server/data/bases/`, mais a
-  correlação LC 116 × NBS gerada localmente (abaixo).
-- **Motor tributário**: cálculo do sistema atual × Reforma,
-  Simples puro × híbrido, imóveis e consulta fiscal.
-- **Contratos públicos**: reequilíbrio de contrato na Reforma
-  (Lei 14.133/2021, BDI, redutor nas compras públicas).
-- **Reclassificação LC 116 × NBS**, **nota recusada**,
-  **pessoa física** (art. 251) e **consultar NCM**: as quatro
-  consultas diretas descritas em "O que faz".
+**Índice:** [Como rodar](#como-rodar) · [O que faz](#o-que-faz) ·
+[Esquema e fluxo](#esquema-e-fluxo) ·
+[Base de serviços](#base-de-serviços-gerada-na-sua-máquina) ·
+[O que não faz](#o-que-não-faz-limites-declarados) ·
+[Fontes](#fontes-com-versão) · [Como atualizar](#como-atualizar) ·
+[Testes](#testes) · [Estado do projeto](#estado-do-projeto)
 
 > **Não é parecer fiscal.** O resultado é apoio ao estudo e à
 > simulação, com fundamento e fonte na tela. Não substitui contador,
@@ -89,11 +84,77 @@ Calculadoras:
   cálculo). É uma tela própria na navegação (`/contratos`); o campo de
   CBS/IBS por fora existe para o caso que não é contrato público de
   2027, declarado na tela.
+- **Crédito presumido 2027** (na tela de Tributos): crédito do
+  adquirente na compra de TAC/MEI ou produtor rural, só com o
+  enquadramento declarado por quem usa — sem declaração, nada é
+  calculado. Fórmula por tributo: `CP = (VO × C) / (1 + C)`
+  (Portarias Conjuntas MF/CGIBS nº 16 e 17/2026; percentuais em
+  [Fontes](#fontes-com-versão)).
 - **Empresa local** (opcional): cenário com regime, município e
   faturamento de 12 meses salvo nesta máquina para alimentar os
   cálculos. Confira os dados na tela Empresa antes de simular: os
   valores iniciais do formulário são ponto de partida, não afirmação
   sobre a sua empresa.
+
+## Esquema e fluxo
+
+```mermaid
+flowchart LR
+  U["Usuário declara<br/>operação e enquadramento"] --> T["Tela local<br/>client/src/components/"]
+  T -->|"POST /api/calc/*<br/>GET/POST /api/publico/*"| S["Servidor local<br/>server/src/server.mjs"]
+  S --> B["Bases e catálogos<br/>server/data/bases/ + server/data/*.json"]
+  S --> M["Motores<br/>engines.mjs · aliquotas-2027.mjs<br/>credito-presumido-2027.mjs"]
+  B --> M
+  M --> R["Resultado com fundamento,<br/>versão da fonte e nota de limite"]
+  R --> T
+  T --> X["Imprimir/PDF (Tributos e Contratos)<br/>CSV (Contratos) · histórico local"]
+```
+
+Como uma operação atravessa o sistema:
+
+1. **Entrada declarada.** Na tela (`/tributos`, `/contratos`,
+   `/empresa` ou nas consultas `/reclassificar`, `/nota-recusada`,
+   `/pessoa-fisica`, `/consultar-ncm`), o usuário informa valores e
+   declara o enquadramento: regime e dados da empresa local, espécie
+   de serviço ou produto, crédito, RBT12, condição de redução,
+   enquadramento do crédito presumido, tipo de contratante público.
+   Campo não declarado não vira premissa: o resultado fica
+   inconclusivo, zerado com aviso ou simplesmente não calcula,
+   conforme a calculadora.
+2. **Resolução no servidor.** A tela chama a API local
+   (`client/src/lib/api.ts` → `server/src/server.mjs`):
+   `/api/calc/comparison`, `/api/calc/simples-2027`,
+   `/api/calc/real-estate`, `/api/calc/contract-rebalance` e
+   `/api/calc/credito-presumido-2027` calculam; `/api/publico/*` e
+   `/api/catalogs/*` consultam. Espécie de serviço e produto são
+   resolvidos contra as bases no servidor — percentual nunca vem do
+   navegador.
+3. **Cálculo e limite juntos.** O motor devolve número, fundamento e
+   as notas de limite aplicáveis (`observacoesLegais`/`notasLimite`).
+   É aqui que mora a divergência conhecida: a calculadora de imóveis
+   **não aplica** os arts. 462/463 — as alíquotas agregadas desses
+   regimes só constam da tabela do Ato nº 29/2026 (e de teste), como
+   detalhado nos [limites](#o-que-não-faz-limites-declarados).
+4. **Saída.** O resultado aparece na tela com fonte e versão;
+   Tributos e Contratos imprimem/geram PDF pelo navegador, Contratos
+   exporta CSV (com as observações legais), e empresa/cenários e
+   histórico ficam no SQLite local — salvo com
+   `FERRAMENTAS_REFORMA_SEM_HISTORICO=1`, quando nada é guardado.
+
+Onde cada regra mora:
+
+| Assunto | Arquivo |
+|---|---|
+| Rotas da tela e consultas públicas | `client/src/App.tsx`, `client/src/components/Gancho.tsx` |
+| Telas de cálculo e declaração | `client/src/components/TaxPage.tsx`, `ContractPage.tsx`, `CompanyPage.tsx`, `InicioPage.tsx` |
+| API local (endpoints, empresas, histórico) | `server/src/server.mjs`, `server/src/db.mjs`, `server/src/backup.mjs` |
+| Transição, Simples, imóveis, contratos, perfil fiscal | `server/src/engines.mjs` |
+| Alíquotas 2027 do Ato nº 29/2026 e notas dos Atos 14/19/23 | `server/src/aliquotas-2027.mjs` |
+| Crédito presumido 2027 (Portarias 16/17) | `server/src/credito-presumido-2027.mjs` |
+| Consulta NCM/PF e bases versionadas | `server/src/bases.mjs` + `server/data/bases/` (manifesto e hash) |
+| Catálogos RTC, municípios, estados e base de serviços local | `server/src/catalogs.mjs` + `server/data/*.json` |
+| Geradores e conferência das bases | `server/scripts/gerar-bases-ncm.py`, `gerar-base-servicos.py`, `verificar-bases.mjs` |
+| Testes (inclusive presença das notas de limite) | `server/test/*.test.mjs`, `client/test/`, `test/e2e-*.mjs` |
 
 ## Base de serviços: gerada na sua máquina
 
@@ -223,6 +284,13 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
   0,05% × 0,603 = 0,03015% → 0,030% por parcela, total de 6,331%.
   Efeitos para fatos geradores de 2027; o Ato não altera calendário,
   Simples, base, crédito nem enquadramento.
+- Portarias Conjuntas MF/CGIBS nº 16 e 17/2026: crédito presumido do
+  adquirente em 2027, parametrizado em
+  `server/src/credito-presumido-2027.mjs` — TAC/MEI: CBS 4,48% e
+  IBS 0,054%; produtor rural: grupo 1 (2,32%/0,022%), grupo 2
+  (2,59%/0,025%), grupo 3 (4,36%/0,040%), grupo 4 (4,08%/0,038%),
+  integrado (1,58%/0,015%) e geral (3,12%/0,029%). Só calcula com o
+  enquadramento declarado e para fato gerador de 2027.
 - Tabela cClassTrib/CST do Informe Técnico 2025.002 **v1.71**
   (30/10/2026): 173 códigos, 170 vigentes, 18 CST.
 - Base NCM × LC 214 **v2026.12.22**: 906 vínculos, 444 prefixos, 72
@@ -236,6 +304,43 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
 - Correlação LC 116 × NBS: Anexo VIII v1.02.00 (26/10/2026) do Portal
   da NFS-e, CC BY-ND 3.0, gerada localmente (acima). Na versão
   conferida são 997 pares, 209 itens e 731 NBS.
+
+## Como atualizar
+
+Para trocar alíquota, parâmetro ou base sem quebrar a declaração de
+limite. Sem hospedagem oficial: publicar é dar push neste repositório;
+quem usa faz `git pull` e o próximo `npm start` recompila sozinho.
+
+1. **Confira a fonte primária** (lei, ato ou tabela oficial, com data
+   e vigência) antes de mexer. Notícia não vira regra; se a norma só
+   muda prazo, documento ou procedimento, atualize a nota de limite,
+   não o cálculo.
+2. **Mexa no arquivo dono da regra** (tabela em
+   [Esquema e fluxo](#esquema-e-fluxo)): alíquota de 2027 em
+   `server/src/aliquotas-2027.mjs`; percentual de crédito presumido em
+   `server/src/credito-presumido-2027.mjs`; regra de transição,
+   Simples, imóveis ou contratos em `server/src/engines.mjs`. Se a
+   tela declara o enquadramento ou o limite, ajuste também o
+   componente em `client/src/components/` e este README — nota de
+   limite existente não se apaga, se atualiza.
+3. **Dado versionado se regenera, não se edita à mão.** Bases
+   NCM/cClassTrib: `server/scripts/gerar-bases-ncm.py` (uso e fontes
+   no cabeçalho do script), que regrava `server/data/bases/*.json` e
+   o `manifesto-bases.json` com hash. Base de serviços LC 116 × NBS:
+   [docs/base-de-servicos.md](docs/base-de-servicos.md) — ela é local
+   e não é commitada. Depois rode `npm run verificar-bases`.
+4. **Recalcule um exemplo à mão**, a partir da norma, e deixe a conta
+   no teste do módulo (`server/test/aliquotas-2027.test.mjs`,
+   `credito-presumido-2027.test.mjs` ou o `*-notas-limite.test.mjs`
+   do tema). Número conferido só rodando o próprio motor não vale.
+5. **Rode os testes** da raiz: `npm test` e `npm run test:e2e`
+   (`npm run test:visual` é opcional e pede Chromium local). Falha de
+   presença de nota de limite significa que tela, resultado ou README
+   perderam a declaração — corrija a declaração, não o teste.
+6. **Confira o diff e publique**: `git diff`, commit descrevendo a
+   norma e o que mudou (cálculo, dado ou só nota de limite) e
+   `git push` na `main`. Atualize a versão da fonte em
+   [Fontes](#fontes-com-versão) quando ela mudar.
 
 ## Testes
 
