@@ -1,4 +1,7 @@
 import crypto from 'node:crypto';
+import { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026, aliquotaAgregada2027,
+  cbsAplicavel2027, ibs2027, redutorComprasPublicas2027 } from './aliquotas-2027.mjs';
+export { ALIQUOTAS_2027_ATO29, FONTE_ATO_CONJUNTO_29_2026 } from './aliquotas-2027.mjs';
 
 export function toNum(v, fallback = 0) {
   if (v === null || v === undefined || v === '') return fallback;
@@ -995,9 +998,11 @@ export function calculateTransition(input, rtcTables) {
   const obsMercadoria = observacaoMercadoria(input.mercadoriaMeta);
   if (obsMercadoria) observacoesLegais.push(obsMercadoria);
 
-  const cbsBasePercent = ano <= 2028
-    ? toNum(rate?.cbsPercent, ano === 2026 ? 0.9 : 10.4)
-    : toNum(input.aliquotaCbsPlenaPercent, 10.4);
+  const cbsBasePercent = ano === 2027 && input.leiEspecificaCbsPercent != null
+    ? cbsAplicavel2027({ leiEspecificaPercent: input.leiEspecificaCbsPercent }).cbsPercent
+    : ano <= 2028
+      ? toNum(rate?.cbsPercent, ano === 2026 ? 0.9 : 10.4)
+      : toNum(input.aliquotaCbsPlenaPercent, 10.4);
   let ibsUfPlena = maxZero(input.aliquotaIbsUfPlenaPercent ?? 12.6);
   let ibsMunPlena = maxZero(input.aliquotaIbsMunPlenaPercent ?? 5.0);
   let cbsAnoPercent = cbsBasePercent;
@@ -1030,7 +1035,13 @@ export function calculateTransition(input, rtcTables) {
     // D22: IBS-teste de 2026 é estadual (ADCT, art. 125): 0,1% UF, 0% município.
     ibsUfAnoPercent = toNum(rate?.ibsPercent, 0.1);
     ibsMunAnoPercent = 0;
-  } else if (ano <= 2028) {
+  } else if (ano === 2027) {
+    // Ato Conjunto RFB/CGIBS nº 29/2026: IBS 0,05% estadual + 0,05%
+    // municipal; destino distrital declarado soma 0,1%.
+    const ibs27 = ibs2027({ distrital: input.destinoDistrital2027 === true });
+    ibsUfAnoPercent = ibs27.ibsEstadualPercent + ibs27.ibsDistritalPercent;
+    ibsMunAnoPercent = ibs27.ibsMunicipalPercent;
+  } else if (ano === 2028) {
     const testeTotal = toNum(rate?.ibsPercent, 0.1);
     ibsUfAnoPercent = testeTotal / 2;
     ibsMunAnoPercent = testeTotal / 2;
@@ -1056,8 +1067,8 @@ export function calculateTransition(input, rtcTables) {
   if (janFev27) observacoesLegais.push(AVISO_JAN_FEV_2027);
   if (ano === 2027 && !janFev27) {
     observacoesLegais.push(mes
-      ? 'CBS de 2027: referência de 10,5% fixada pela Resolução do Senado nº 61/2026, menos 0,1 p.p. (LC 214/2025, art. 347) = 10,4% padrão, mais IBS-teste de 0,1%.'
-      : 'Mês não informado: resultado de 2027 supõe competência a partir de março (CBS padrão de 10,4% = referência de 10,5% da Resolução do Senado nº 61/2026 menos 0,1 p.p., mais IBS-teste de 0,1%). Para janeiro/fevereiro, informe o mês.');
+      ? `CBS de 2027: referência de 10,5% (Resolução do Senado nº 61/2026; Ato Conjunto RFB/CGIBS nº 29/2026) menos 0,1 p.p. = ${input.leiEspecificaCbsPercent != null ? `${cbsAnoPercent}% pela lei específica declarada de ${input.leiEspecificaCbsPercent}% (art. 466 do Decreto nº 12.955/2026)` : '10,4% padrão, sem lei específica declarada'}, mais IBS de 0,05% estadual + 0,05% municipal${input.destinoDistrital2027 === true ? ' (destino distrital declarado: soma de 0,1%)' : ''}. O Ato nº 29/2026 não altera calendário, Simples, base, crédito nem enquadramento.`
+      : 'Mês não informado: resultado de 2027 supõe competência a partir de março (CBS padrão de 10,4% = referência de 10,5% menos 0,1 p.p., sem lei específica declarada; IBS de 0,05% estadual + 0,05% municipal; Ato Conjunto RFB/CGIBS nº 29/2026). Para janeiro/fevereiro, informe o mês.');
   }
   if (ano >= 2028) observacoesLegais.push(`Alíquotas de ${ano} são ESTIMATIVAS de referência (CBS ${roundMoney(cbsAnoPercent)}% + IBS ${roundMoney(ibsUfAnoPercent + ibsMunAnoPercent)}%), sem resolução fixadora até 22/12/2026; a Resolução do Senado nº 61/2026 vale só para 2027. Trate como cenário, não como valor exato.`);
   if (input.aliquotaSeletivoPercent == null && ano >= 2027) {
@@ -1418,15 +1429,19 @@ export function calculateRealEstateReform(input, rtcTables) {
   }
 
   if (operationType === 'VENDA' && retOption !== 'NENHUM' && !semCbsIbs) {
-    const ibsCbsPct = retOption === 'RET_4_GERAL' ? 2.08 : 0.53;
+    const agregadaRet2027 = ano === 2027
+      ? aliquotaAgregada2027(retOption === 'RET_4_GERAL' ? 'incorporacaoRet461I' : 'incorporacaoRet461II') : null;
+    const ibsCbsPct = agregadaRet2027 ? agregadaRet2027.totalPercent : retOption === 'RET_4_GERAL' ? 2.08 : 0.53;
     const irpjCsllPct = retOption === 'RET_4_GERAL' ? 1.92 : 0.47;
     const ibsCbsValor = roundMoney((valorOperacao * ibsCbsPct) / 100);
     const irpjCsllValor = roundMoney((valorOperacao * irpjCsllPct) / 100);
-    observacoesLegais.push('RET: percentuais de IBS/CBS e IRPJ/CSLL conforme a opção declarada; créditos e redutores não se aplicam neste regime. Confira o enquadramento e o patrimônio de afetação.');
+    observacoesLegais.push(agregadaRet2027
+      ? `RET em 2027 (Ato Conjunto RFB/CGIBS nº 29/2026, art. 5º): agregada de ${agregadaRet2027.totalPercent}% = CBS ${agregadaRet2027.cbsPercent}% + IBS estadual ${agregadaRet2027.ibsEstadualPercent}% + IBS municipal ${agregadaRet2027.ibsMunicipalPercent}%, conforme a opção declarada; créditos e redutores não se aplicam neste regime. Confira o enquadramento e o patrimônio de afetação.`
+      : 'RET: percentuais de IBS/CBS e IRPJ/CSLL conforme a opção declarada; créditos e redutores não se aplicam neste regime. Confira o enquadramento e o patrimônio de afetação.');
     return { ...baseRetorno, isContribuinteIbsCbs: true, redutorAjusteAplicado: 0, redutorSocialAplicado: 0,
       baseLiquida: valorOperacao, percentualReducaoAliquota: 0, aliquotaEfetivaIbsCbsPercent: ibsCbsPct,
       ibsCbsBruto: ibsCbsValor, creditosAplicados: 0, saldoCredorIbsCbs: 0, ibsCbsLiquido: ibsCbsValor,
-      retAplicado: true, retIrpjCsllValor: irpjCsllValor,
+      retAplicado: true, retIrpjCsllValor: irpjCsllValor, retAliquotaAgregada2027: agregadaRet2027,
       alertaRetPrazo: ano >= 2029 ? 'Atenção (LC 214/2025, art. 485): a opção pelo RET e o patrimônio de afetação exigem formalização até 31/12/2028.' : null,
       totalSemItbi: sumMoney(ibsCbsValor, irpjCsllValor),
       totalTributosOperacao: sumMoney(ibsCbsValor, irpjCsllValor, itbiMunicipal),
@@ -1615,24 +1630,38 @@ export function calculateBdi(c = {}) {
 }
 
 // D09: tributo por fora em contrato público de 2027 (a partir de março):
-// CBS padrão 10,4% (referência 10,5% da Res. Senado 61/2026 − 0,1 p.p.) com
-// redutor de 39,7% (art. 2º) = 6,2712%, mais IBS-teste de 0,1%, sobre a base
-// SEM o ISS (LC 214/2025, art. 12, § 2º, V). Exceções do art. 472, parágrafo
-// único (Simples/MEI, compra presencial com dispensa): sem redutor.
-export function tributoPorForaContratoPublico({ ano = 2027, mes = null, contratantePublico = false, fornecedorSimplesMei = false, compraPresencialDispensa = false, issPercent = 0 } = {}) {
+// CBS padrão 10,4% (referência 10,5% − 0,1 p.p.; Ato Conjunto RFB/CGIBS
+// nº 29/2026, que confirma a Resolução do Senado nº 61/2026) com redutor
+// de 39,7% do art. 6º do Ato (administração direta, autarquias e fundações,
+// inclusive importações; exceções do art. 442, § 1º; cumulativo) = 6,2712%,
+// mais IBS de 0,1% (0,05% + 0,05%), sobre a base SEM o ISS (LC 214/2025,
+// art. 12, § 2º, V). Exceções do art. 472, parágrafo único (Simples/MEI,
+// compra presencial com dispensa): sem redutor. Premissa declarada:
+// contratantePublico=true significa administração direta, autarquia ou
+// fundação, salvo contratanteTipo declarado em contrário.
+export function tributoPorForaContratoPublico({ ano = 2027, mes = null, contratantePublico = false, fornecedorSimplesMei = false, compraPresencialDispensa = false, issPercent = 0,
+  contratanteTipo = null, importacao = false, excecaoArt442Par1 = false, leiEspecificaCbsPercent = null, outraReducaoPercent = 0 } = {}) {
   const a = Math.round(toNum(ano, 2027));
   if (!contratantePublico) return null;
-  if (isJanFev2027(a, mes)) return { tPorFora: 0, cbsPercent: 0, ibsPercent: 0, redutorPercent: 0, aviso: AVISO_JAN_FEV_2027 };
-  if (a !== 2027) return { tPorFora: null, aviso: `Redutor de compras públicas fixado só para 2027 (Resolução do Senado nº 61/2026); para ${a} o percentual por fora informado é estimativa declarada.` };
-  const excecao = fornecedorSimplesMei || compraPresencialDispensa;
-  const cbsPercent = excecao ? 10.4 : roundMoney(10.4 * (1 - 0.397) * 10000) / 10000;
-  const ibsPercent = 0.1;
+  if (isJanFev2027(a, mes)) return { tPorFora: 0, cbsPercent: 0, ibsPercent: 0, redutorPercent: 0, aviso: AVISO_JAN_FEV_2027, fonte: FONTE_ATO_CONJUNTO_29_2026 };
+  if (a !== 2027) return { tPorFora: null, aviso: `Redutor de compras públicas fixado só para 2027 (Resolução do Senado nº 61/2026; Ato Conjunto RFB/CGIBS nº 29/2026); para ${a} o percentual por fora informado é estimativa declarada.` };
+  const excecao472 = fornecedorSimplesMei || compraPresencialDispensa;
+  const red = redutorComprasPublicas2027({ leiEspecificaPercent: leiEspecificaCbsPercent, contratanteTipo,
+    importacao, excecaoArt442Par1: excecaoArt442Par1 || excecao472, outraReducaoPercent });
+  const cbsPercent = red.cbsFinalPercent;
+  const ibsPercent = ibs2027().ibsTotalPercent;
   const iss = clamp(issPercent, 0, 100);
   const tPorFora = ((cbsPercent + ibsPercent) / 100) * (1 - iss / 100);
-  return { tPorFora, cbsPercent, ibsPercent, redutorPercent: excecao ? 0 : 39.7, issPercent: iss,
-    aviso: excecao
-      ? 'Contrato público de 2027 sem o redutor de 39,7% por exceção declarada (fornecedor do Simples/MEI ou compra presencial com dispensa, art. 472, parágrafo único, da LC 214/2025); CBS cheia de 10,4% + IBS de 0,1%, fora da base do ISS.'
-      : `Contrato público de 2027: CBS de 10,4% com redutor de 39,7% (Resolução do Senado nº 61/2026, art. 2º) = ${cbsPercent}%, mais IBS de 0,1%, sobre a base sem o ISS de ${iss}% (LC 214/2025, art. 12, § 2º, V). Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).` };
+  const semRedutor = red.redutorPercent === 0;
+  return { tPorFora, cbsPercent, cbsBasePercent: red.cbsBasePercent, ibsPercent,
+    ibsEstadualPercent: ALIQUOTAS_2027_ATO29.ibsEstadualPercent, ibsMunicipalPercent: ALIQUOTAS_2027_ATO29.ibsMunicipalPercent,
+    redutorPercent: red.redutorPercent, outraReducaoPercent: red.outraReducaoPercent, issPercent: iss,
+    premissa: red.premissa, fonte: FONTE_ATO_CONJUNTO_29_2026,
+    aviso: excecao472
+      ? `Contrato público de 2027 sem o redutor de 39,7% por exceção declarada (fornecedor do Simples/MEI ou compra presencial com dispensa, art. 472, parágrafo único, da LC 214/2025); CBS de ${cbsPercent}% + IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da base do ISS. Fonte das alíquotas: Ato Conjunto RFB/CGIBS nº 29/2026.`
+      : semRedutor
+        ? `Contrato público de 2027 sem o redutor de 39,7%: ${red.premissa} CBS de ${cbsPercent}% + IBS de 0,1% (0,05% estadual + 0,05% municipal), fora da base do ISS. Fonte das alíquotas: Ato Conjunto RFB/CGIBS nº 29/2026. Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).`
+        : `Contrato público de 2027: CBS de ${red.cbsBasePercent}% com redutor de 39,7% (Ato Conjunto RFB/CGIBS nº 29/2026, art. 6º; Resolução do Senado nº 61/2026) = ${cbsPercent}%, mais IBS de 0,1% (0,05% estadual + 0,05% municipal), sobre a base sem o ISS de ${iss}% (LC 214/2025, art. 12, § 2º, V). ${red.premissa} Reequilíbrio exige prova da carga efetiva, incluindo créditos (arts. 373 a 377).` };
 }
 
 export function rebalanceContract(input = {}) {
@@ -1642,7 +1671,11 @@ export function rebalanceContract(input = {}) {
     ano: input.ano ?? 2027, mes: input.mes, contratantePublico: input.contratantePublico === true,
     fornecedorSimplesMei: input.fornecedorSimplesMei === true,
     compraPresencialDispensa: input.compraPresencialDispensa === true,
-    issPercent: input.issPercent ?? 0
+    issPercent: input.issPercent ?? 0,
+    contratanteTipo: input.contratanteTipo ?? null, importacao: input.importacao === true,
+    excecaoArt442Par1: input.excecaoArt442Par1 === true,
+    leiEspecificaCbsPercent: input.leiEspecificaCbsPercent ?? null,
+    outraReducaoPercent: input.outraReducaoPercent ?? 0
   });
   if (pub) {
     observacoesLegais.push(pub.aviso);

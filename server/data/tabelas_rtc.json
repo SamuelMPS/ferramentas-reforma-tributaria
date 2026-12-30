@@ -28,8 +28,8 @@
       "icmsIssRemanescentePercent": 100.0,
       "pisCofinsExtinto": true,
       "compensavel": false,
-      "baseLegal": "Resolucao do Senado 61/2026 (referencia CBS 10,5%; redutor compras publicas 39,7%) e LC 214/2025 art.347 (-0,1 p.p. = 10,4%); vigencia dos novos tributos de 01/03/2027 (ADIs 8.053/8.071)",
-      "descricao": "De 01/03/2027: CBS padrao 10,4% + IBS-teste 0,1% (0,05 UF + 0,05 municipal). Jan-fev/2027: regime de 2026.",
+      "baseLegal": "Ato Conjunto RFB/CGIBS 29, de 29/12/2026 (efeitos p/ fatos geradores de 2027; vigencia na publicacao DOU+CGIBS; https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf), que confirma a Resolucao do Senado 61/2026: CBS referencia 10,5%, aplicavel lei especifica art.466 Decreto 12.955/2026 -0,1 p.p., ausencia=10,4%; IBS 0,05% estadual + 0,05% municipal (distrital soma); redutor compras publicas 39,7% art.6; vigencia dos novos tributos de 01/03/2027 (ADIs 8.053/8.071) nao alterada pelo Ato",
+      "descricao": "De 01/03/2027: CBS padrao 10,4% (sem lei especifica declarada) + IBS 0,1% (0,05 estadual + 0,05 municipal; distrital soma). Jan-fev/2027: regime de 2026. Agregadas art.5, combustiveis, diferenciados e redutor parametrizados em server/src/aliquotas-2027.mjs.",
       "estimativa": false
     },
     "2028": {
@@ -115,6 +115,27 @@
       "baseLegal": "EC 132/2023 e LC 214/2025 (vigência integral IBS/CBS, extinção ICMS/ISS)",
       "descricao": "Vigência plena 2033: 100% IBS (17,6%) + 100% CBS (10,4%), com extinção definitiva de ICMS e ISS. Estimativa de referencia, sem resolucao fixadora; meta 26,5% (LC214 art.475) nao aplicada por padrao.",
       "estimativa": true
+    }
+  },
+  "aliquotas2027Ato29": {
+    "fonte": "Ato Conjunto RFB/CGIBS 29, de 29/12/2026",
+    "url": "https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+    "efeitosFatosGeradores": "2027-01-01 a 2027-12-31",
+    "vigencia": "publicacao DOU+CGIBS",
+    "limite": "Nao altera calendario, Simples, base, credito nem enquadramento",
+    "cbsReferenciaPercent": 10.5,
+    "cbsPadraoSemLeiEspecificaPercent": 10.4,
+    "ibsEstadualPercent": 0.05,
+    "ibsMunicipalPercent": 0.05,
+    "redutorComprasPublicasPercent": 39.7,
+    "agregadasArt5": {
+      "servicosFinanceiros": {"cbsPercent": 10.746, "ibsEstadualPercent": 0.052, "ibsMunicipalPercent": 0.052, "totalPercent": 10.85},
+      "servicosFinanceirosComIss": {"cbsPercent": 8.766, "ibsEstadualPercent": 0.042, "ibsMunicipalPercent": 0.042, "totalPercent": 8.85},
+      "fgts": {"cbsPercent": 0.99, "ibsEstadualPercent": 0.005, "ibsMunicipalPercent": 0.005, "totalPercent": 1},
+      "incorporacaoRet461I": {"cbsPercent": 2.06, "ibsEstadualPercent": 0.01, "ibsMunicipalPercent": 0.01, "totalPercent": 2.08},
+      "incorporacaoRet461II": {"cbsPercent": 0.524, "ibsEstadualPercent": 0.003, "ibsMunicipalPercent": 0.003, "totalPercent": 0.53},
+      "parcelamentoSolo462": {"cbsPercent": 3.616, "ibsEstadualPercent": 0.017, "ibsMunicipalPercent": 0.017, "totalPercent": 3.65},
+      "locacaoCessaoArrendamento463": {"cbsPercent": 3.616, "ibsEstadualPercent": 0.017, "ibsMunicipalPercent": 0.017, "totalPercent": 3.65}
     }
   },
   "csts": [

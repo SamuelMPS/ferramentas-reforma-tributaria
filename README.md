@@ -139,6 +139,18 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
 
 - LC 214/2025 (com a LC 227/2026), anexos de bens e regras de
   transição; LC 116/2003 para itens de serviço.
+- Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026 (PDF oficial do CGIBS:
+  https://cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf):
+  alíquotas de 2027 parametrizadas em `server/src/aliquotas-2027.mjs` —
+  CBS de referência de 10,5%, aplicável a da lei específica (art. 466 do
+  Decreto nº 12.955/2026) menos 0,1 p.p. e 10,4% sem lei específica
+  declarada; IBS de 0,05% estadual + 0,05% municipal (distrital soma);
+  agregadas do art. 5º (serviços financeiros 10,85% e 8,85% com ISS,
+  FGTS 1%, RET 2,08%/0,53%, parcelamento do solo e locação/cessão/
+  arrendamento 3,65%); redutor de 39,7% do art. 6º nas compras da
+  administração direta, autarquias e fundações, inclusive importações.
+  Efeitos para fatos geradores de 2027; o Ato não altera calendário,
+  Simples, base, crédito nem enquadramento.
 - Tabela cClassTrib/CST do Informe Técnico 2025.002 **v1.71**
   (30/10/2026): 173 códigos, 170 vigentes, 18 CST.
 - Base NCM × LC 214 **v2026.12.22**: 906 vínculos, 444 prefixos, 72

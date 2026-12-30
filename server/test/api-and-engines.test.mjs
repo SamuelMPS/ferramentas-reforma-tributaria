@@ -624,8 +624,12 @@ test('D02: Simples fica na guia unica por padrao; hibrido so como opcao (LC 214/
 
     // Painel do hibrido. A = mesma guia unica do resultado principal; perda comercial (20.000 × 75% × 4% = 600) nao e tributo.
     // B: PIS+COFINS da guia = 1.460 × 17,1% = 249,66; guia restante = 1.210,34.
-    // Base = 20.000 − 1.460 × 49,1% (PIS, COFINS e ISS) = 19.283,14.
-    // CBS 10,4% = 2.005,45; IBS 0,1% = 19,28; credito 4.000 × 10,5% = 420,00. Total = 2.815,07.
+    // Base (correção 0901ea5: PIS/COFINS extintos não deduzem; só o ISS sai
+    // da base, LC 214/2025 art. 12, § 2º, V) = 20.000 − 1.460 × 32% (ISS)
+    // = 19.532,80. CBS 10,4% = 2.031,41; IBS 0,05%+0,05% = 9,77+9,77 = 19,54;
+    // credito 4.000 × 10,5% = 420,00. Total = 1.210,34+2.031,41+19,54−420
+    // = 2.841,29. (Golden anterior, 2.815,07, deduzia PIS/COFINS da base e
+    // já falhava no HEAD 04388e5 antes do Ato Conjunto nº 29/2026.)
     const h = await post('/api/calc/simples-2027', {
       anoSimulacao: 2027, faturamentoMensal: 20000, anexoSimples: 'ANEXO_III', faixaSimples: 2,
       aliquotaEfetivaDasPercent: 7.3, percentualVendasB2B: 75, descontoComercialSemCreditoPercent: 4,
@@ -668,8 +672,11 @@ test('D02: acima do sublimite, CBS fica na guia e so o IBS sai (Res. CGSN 140/20
     assert.ok(em2027.reform.observacoesLegais.some((o) => /crédito/.test(o)));
 
     // 2029: a 6ª faixa volta a 33%. ISS 18.750 × 90% = 16.875
-    // Base do IBS: 375.000 − ISS 18.750 − CBS na guia (69.750 × 19,5% = 13.601,25) = 342.648,75
-    // IBS estimado 1,26% + 0,50% = 4.317,37 + 1.713,24 = 6.030,61. Total 69.750 + 16.875 + 6.030,61 = 92.655,61
+    // Base do IBS (correção 0901ea5: CBS na guia não deduz; só o ISS
+    // remanescente sai da base) = 375.000 − 16.875 = 358.125,00.
+    // IBS estimado 1,26% + 0,50% = 4.512,38 + 1.790,63 = 6.303,01.
+    // Total 69.750 + 16.875 + 6.303,01 = 92.928,01. (Golden anterior,
+    // 92.655,61, já falhava no HEAD 04388e5 antes do Ato nº 29/2026.)
     const em2029 = await post('/api/calc/comparison', { current, reform: { ano: 2029, baseCalculo: 375000, insumosCreditaveis: 100000 } });
     assert.equal(em2029.reform.cbsBruto, 0);
     assert.equal(em2029.reform.ibsTotalBruto, 6303.01);
