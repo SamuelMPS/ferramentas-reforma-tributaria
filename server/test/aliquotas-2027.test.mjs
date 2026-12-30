@@ -66,13 +66,29 @@ test('combustíveis: sem redução do caput, IBS monofásico deduz da CBS', () =
   assert.equal(r.total, 10400);
 });
 
-test('redutor art. 6º: 10,4 × 0,603 = 6,2712%; importação idem; exceção 442 §1º sem redutor', () => {
-  assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'autarquia' }).cbsFinalPercent, 6.2712);
-  assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'fundacao', importacao: true }).cbsFinalPercent, 6.2712);
-  assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'administracao_direta', excecaoArt442Par1: true }).cbsFinalPercent, 10.4);
+test('redutor art. 6º/7º: CBS 6,271% + IBS 0,030% + 0,030% = 6,331%; importação idem; exceção sem redutor', () => {
+  // À mão: CBS 10,4 × 0,603 = 6,2712 → 6,271; IBS 0,05 × 0,603 = 0,03015
+  // → 0,030 por parcela (milésimo, art. 7º). Em R$ 100 mil: 6.271 + 30 + 30.
+  const gov = redutorComprasPublicas2027({ contratanteTipo: 'autarquia' });
+  assert.equal(gov.cbsFinalPercent, 6.271);
+  assert.equal(gov.ibsEstadualFinalPercent, 0.03);
+  assert.equal(gov.ibsMunicipalFinalPercent, 0.03);
+  assert.equal(gov.ibsFinalPercent, 0.06);
+  assert.equal(gov.totalFinalPercent, 6.331);
+  assert.equal(100000 * gov.totalFinalPercent / 100, 6331);
+  assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'fundacao', importacao: true }).totalFinalPercent, 6.331);
+  const exc = redutorComprasPublicas2027({ contratanteTipo: 'administracao_direta', excecaoArt442Par1: true });
+  assert.equal(exc.cbsFinalPercent, 10.4);
+  assert.equal(exc.ibsFinalPercent, 0.1);
+  assert.equal(exc.totalFinalPercent, 10.5);
   assert.equal(redutorComprasPublicas2027({ contratanteTipo: 'empresa_publica' }).redutorPercent, 0);
-  // Cumulativo: 6,2712 × 0,9 = 5,64408% (R$ 5.644,08 em 100 mil).
-  assert.equal(redutorComprasPublicas2027({ outraReducaoPercent: 10 }).cbsFinalPercent, 5.6441);
+  // Cumulativo com outra redução de 10% nas três parcelas, intermediário
+  // já arredondado: CBS 6,271 × 0,9 = 5,6439 → 5,644; IBS 0,030 × 0,9 =
+  // 0,027 por parcela; total 5,698% (R$ 5.698,00 em 100 mil).
+  const cum = redutorComprasPublicas2027({ outraReducaoPercent: 10 });
+  assert.equal(cum.cbsFinalPercent, 5.644);
+  assert.equal(cum.ibsEstadualFinalPercent, 0.027);
+  assert.equal(cum.totalFinalPercent, 5.698);
 });
 
 test('arredondamento ao milésimo de p.p. (art. 7º)', () => {
@@ -80,23 +96,29 @@ test('arredondamento ao milésimo de p.p. (art. 7º)', () => {
   assert.equal(arredondarMilesimoPp(0.0525), 0.053);
 });
 
-test('motor: contrato público 2027 confirma 6,2712% + IBS 0,05/0,05 e cita o Ato', () => {
-  // À mão: (6,2712 + 0,1)% sobre base sem ISS de 5% = 6,3712% × 0,95 = 6,05264%.
+test('motor: contrato público 2027 confirma 6,331% (6,271 + 0,030 + 0,030) e cita o Ato', () => {
+  // À mão: 6,331% sobre base sem ISS de 5% = 6,331% × 0,95 = 6,01445%.
   const pub = tributoPorForaContratoPublico({ ano: 2027, mes: 3, contratantePublico: true, issPercent: 5 });
-  assert.equal(pub.cbsPercent, 6.2712);
-  assert.equal(pub.ibsEstadualPercent, 0.05);
-  assert.equal(pub.ibsMunicipalPercent, 0.05);
-  assert.ok(Math.abs(pub.tPorFora - 0.0605264) < 1e-12);
+  assert.equal(pub.cbsPercent, 6.271);
+  assert.equal(pub.ibsEstadualPercent, 0.03);
+  assert.equal(pub.ibsMunicipalPercent, 0.03);
+  assert.equal(pub.ibsPercent, 0.06);
+  assert.equal(pub.totalPercent, 6.331);
+  assert.ok(Math.abs(pub.tPorFora - 0.0601445) < 1e-12);
   assert.match(pub.aviso, /Ato Conjunto RFB\/CGIBS nº 29\/2026/);
   const imp = tributoPorForaContratoPublico({ ano: 2027, mes: 3, contratantePublico: true, importacao: true });
-  assert.equal(imp.cbsPercent, 6.2712);
+  assert.equal(imp.cbsPercent, 6.271);
+  assert.equal(imp.totalPercent, 6.331);
   const exc = tributoPorForaContratoPublico({ ano: 2027, mes: 3, contratantePublico: true, excecaoArt442Par1: true });
   assert.equal(exc.cbsPercent, 10.4);
+  assert.equal(exc.ibsPercent, 0.1);
+  assert.equal(exc.totalPercent, 10.5);
 });
 
 test('motor: RET 2027 usa agregada do art. 5º sem mudar o total (2,08% / 0,53%)', () => {
   const tabelas = JSON.parse(readFileSync(new URL('../data/tabelas_rtc.json', import.meta.url), 'utf8'));
   assert.equal(tabelas.aliquotas2027Ato29.agregadasArt5.incorporacaoRet461I.totalPercent, 2.08);
+  assert.equal(tabelas.aliquotas2027Ato29.comprasPublicasArt6.totalPercent, 6.331);
   const r = calculateRealEstateReform({ operationType: 'VENDA', retOption: 'RET_4_GERAL', ano: 2027, mes: 3, valorOperacao: 100000 }, tabelas);
   assert.equal(r.ibsCbsBruto, 2080);
   assert.equal(r.retAliquotaAgregada2027.cbsPercent, 2.06);

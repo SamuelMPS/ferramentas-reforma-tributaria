@@ -128,6 +128,7 @@
     "ibsEstadualPercent": 0.05,
     "ibsMunicipalPercent": 0.05,
     "redutorComprasPublicasPercent": 39.7,
+    "comprasPublicasArt6": {"cbsPercent": 6.271, "ibsEstadualPercent": 0.03, "ibsMunicipalPercent": 0.03, "totalPercent": 6.331, "conta": "CBS 10,4 x 0,603 = 6,2712 -> 6,271; IBS 0,05 x 0,603 = 0,03015 -> 0,030 por parcela (art. 7, milesimo)"},
     "agregadasArt5": {
       "servicosFinanceiros": {"cbsPercent": 10.746, "ibsEstadualPercent": 0.052, "ibsMunicipalPercent": 0.052, "totalPercent": 10.85},
       "servicosFinanceirosComIss": {"cbsPercent": 8.766, "ibsEstadualPercent": 0.042, "ibsMunicipalPercent": 0.042, "totalPercent": 8.85},

@@ -138,7 +138,7 @@ export const ContractPage: React.FC<{ activeCompany?: Company | null; profile?: 
             {REGIME_LABELS[activeCompany.regime] || activeCompany.regime} · {activeCompany.municipio}/{activeCompany.uf}
             {profileRbt12 > 0 ? ` · faturamento 12 meses ${brl(profileRbt12)}` : ''}.
             Confira se os tributos por dentro abaixo correspondem a esse regime — eles não são presumidos.
-            Em contrato público de 2027 (de março), o servidor aplica CBS de 10,4% com redutor de 39,7% + IBS de 0,1%, fora da base do ISS (Resolução do Senado nº 61/2026). Jan-fev/2027: sem CBS/IBS novos.
+            Em contrato público de 2027 (de março), o servidor aplica o redutor uniforme de 39,7% sobre CBS e IBS: CBS de 6,271% + IBS de 0,030% estadual + 0,030% municipal = 6,331% (Ato Conjunto RFB/CGIBS nº 29/2026, arts. 6º e 7º), fora da base do ISS. Jan-fev/2027: sem CBS/IBS novos.
           </div>
         )}
         {didacticMode && (

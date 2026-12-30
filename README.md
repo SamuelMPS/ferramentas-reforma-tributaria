@@ -82,8 +82,10 @@ Calculadoras:
   bases no servidor (percentual nunca vem do navegador), imóveis e
   consulta fiscal.
 - **Contratos públicos**: reequilíbrio de contrato na Reforma
-  (Lei 14.133/2021, BDI com referência do TCU, redutor de 39,7% nas
-  compras da administração direta, autarquias e fundações, memória de
+  (Lei 14.133/2021, BDI com referência do TCU, redutor uniforme de 39,7%
+  sobre CBS e IBS nas compras da administração direta, autarquias e
+  fundações — caso geral de 6,331%: CBS 6,271% + IBS 0,030% + 0,030% —,
+  memória de
   cálculo). É uma tela própria na navegação (`/contratos`); o campo de
   CBS/IBS por fora existe para o caso que não é contrato público de
   2027, declarado na tela.
@@ -147,8 +149,12 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
   declarada; IBS de 0,05% estadual + 0,05% municipal (distrital soma);
   agregadas do art. 5º (serviços financeiros 10,85% e 8,85% com ISS,
   FGTS 1%, RET 2,08%/0,53%, parcelamento do solo e locação/cessão/
-  arrendamento 3,65%); redutor de 39,7% do art. 6º nas compras da
-  administração direta, autarquias e fundações, inclusive importações.
+  arrendamento 3,65%); redutor uniforme de 39,7% do art. 6º sobre CBS,
+  IBS estadual e IBS municipal nas compras da administração direta,
+  autarquias e fundações, inclusive importações, com arredondamento ao
+  milésimo de p.p. dos valores calculados, inclusive intermediários
+  (art. 7º): no caso geral, CBS 10,4% × 0,603 = 6,2712% → 6,271% e IBS
+  0,05% × 0,603 = 0,03015% → 0,030% por parcela, total de 6,331%.
   Efeitos para fatos geradores de 2027; o Ato não altera calendário,
   Simples, base, crédito nem enquadramento.
 - Tabela cClassTrib/CST do Informe Técnico 2025.002 **v1.71**

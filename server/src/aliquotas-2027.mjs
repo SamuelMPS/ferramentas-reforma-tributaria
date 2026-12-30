@@ -16,14 +16,14 @@
 // - Combustíveis (arts. 259 a 268 da LC 214/2025): sem a redução do caput;
 //   IBS sobre o valor da operação monofásica; o IBS recolhido pode ser
 //   deduzido da CBS.
-// - Redutor de 39,7% (art. 6º): compras da administração direta, autarquias
-//   e fundações, inclusive importações, exceções do art. 442, § 1º, e
-//   cumulativo com outra redução declarada.
-// - Arredondamento ao milésimo de ponto percentual (art. 7º) nas alíquotas
-//   fixadas/ajustadas pelo Ato. Limite declarado: o produto já existente
-//   do redutor (10,4% × 0,603 = 6,2712%) é mantido em quatro casas, como
-//   nos casos-ouro anteriores; o resumo verificado do art. 7º não diz que
-//   ele arredonda esse produto.
+// - Redutor uniforme de 39,7% (art. 6º) sobre CBS, IBS estadual e IBS
+//   municipal (distrital = soma das duas parcelas reduzidas): compras da
+//   administração direta, autarquias e fundações, inclusive importações,
+//   exceções do art. 442, § 1º, cumulativo com outra redução declarada.
+// - Arredondamento ao milésimo de ponto percentual (art. 7º) dos valores
+//   calculados, inclusive intermediários. No caso geral de compra pública:
+//   CBS 10,4% × 0,603 = 6,2712% → 6,271%; IBS estadual e municipal
+//   0,05% × 0,603 = 0,03015% → 0,030% cada; total 6,331%.
 
 export const FONTE_ATO_CONJUNTO_29_2026 = {
   ato: 'Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026',
@@ -115,10 +115,11 @@ export function ajustarAliquotaDiferenciada2027({ aliquotaBasePercent, reducaoDi
   if (!Number.isFinite(base) || base < 0) throw new Error('Informe a alíquota-base (%) do ajuste proporcional de 2027.');
   const dif = Math.min(100, Math.max(0, num(reducaoDiferenciadaPercent)));
   const outra = Math.min(100, Math.max(0, num(outraReducaoPercent)));
-  const aposAjuste = base * (1 - dif / 100);
+  // Art. 7º: o intermediário já entra arredondado ao milésimo na etapa seguinte.
+  const aposAjuste = arredondarMilesimoPp(base * (1 - dif / 100));
   const final = arredondarMilesimoPp(aposAjuste * (1 - outra / 100));
   return { aliquotaBasePercent: base, reducaoDiferenciadaPercent: dif, outraReducaoPercent: outra,
-    aliquotaAposAjusteProporcionalPercent: arredondarMilesimoPp(aposAjuste),
+    aliquotaAposAjusteProporcionalPercent: aposAjuste,
     aliquotaFinalPercent: final,
     ordem: 'ajuste proporcional do regime diferenciado/específico antes de outra redução',
     fonte: FONTE_ATO_CONJUNTO_29_2026 };
@@ -147,27 +148,47 @@ export function combustiveis2027({ valorOperacaoMonofasica, cbsPercent = null, l
 
 const CONTRATANTES_REDUTOR = ['administracao_direta', 'autarquia', 'fundacao'];
 
-// Art. 6º: redutor de 39,7% nas compras da administração direta, autarquias
-// e fundações, inclusive importações, exceções do art. 442, § 1º, cumulativo
-// com outra redução declarada. Tipo de contratante e exceção entram
-// declarados; sem declaração de tipo, o chamador declara a premissa.
+// Art. 6º: redutor uniforme de 39,7% sobre CBS, IBS estadual e IBS
+// municipal nas compras da administração direta, autarquias e fundações,
+// inclusive importações, exceções do art. 442, § 1º, cumulativo com outra
+// redução declarada (aplicada às três parcelas). Art. 7º: cada valor
+// calculado, inclusive o intermediário antes de outra redução, é
+// arredondado ao milésimo de ponto percentual. Tipo de contratante e
+// exceção entram declarados; sem declaração de tipo, o chamador declara
+// a premissa. Caso geral à mão: CBS 10,4% × 0,603 = 6,2712% → 6,271%;
+// IBS 0,05% × 0,603 = 0,03015% → 0,030% por parcela; total 6,331%.
 export function redutorComprasPublicas2027({ cbsPercent = null, leiEspecificaPercent = null, contratanteTipo = null,
-  importacao = false, excecaoArt442Par1 = false, outraReducaoPercent = 0 } = {}) {
+  importacao = false, excecaoArt442Par1 = false, outraReducaoPercent = 0,
+  ibsEstadualPercent = null, ibsMunicipalPercent = null } = {}) {
+  const a = ALIQUOTAS_2027_ATO29;
   const cbsBase = cbsPercent === null || cbsPercent === undefined
     ? cbsAplicavel2027({ leiEspecificaPercent }).cbsPercent : num(cbsPercent);
+  const ibsEstBase = ibsEstadualPercent === null || ibsEstadualPercent === undefined
+    ? a.ibsEstadualPercent : num(ibsEstadualPercent);
+  const ibsMunBase = ibsMunicipalPercent === null || ibsMunicipalPercent === undefined
+    ? a.ibsMunicipalPercent : num(ibsMunicipalPercent);
   const elegivel = contratanteTipo === null || CONTRATANTES_REDUTOR.includes(contratanteTipo);
   const aplica = elegivel && excecaoArt442Par1 !== true;
   const outra = Math.min(100, Math.max(0, num(outraReducaoPercent)));
-  const aposRedutor = aplica ? cbsBase * (1 - ALIQUOTAS_2027_ATO29.redutorComprasPublicasPercent / 100) : cbsBase;
-  // Quatro casas, como o caso-ouro anterior (6,2712%); ver limite no topo.
-  const cbsFinal = Math.round(aposRedutor * (1 - outra / 100) * 10000) / 10000;
-  return { cbsBasePercent: cbsBase, redutorPercent: aplica ? ALIQUOTAS_2027_ATO29.redutorComprasPublicasPercent : 0,
-    outraReducaoPercent: outra, cbsFinalPercent: cbsFinal, importacao: importacao === true,
+  const fatorRedutor = aplica ? 1 - a.redutorComprasPublicasPercent / 100 : 1;
+  const aposRedutor = (base) => arredondarMilesimoPp(base * fatorRedutor);
+  const aposOutra = (valor) => arredondarMilesimoPp(valor * (1 - outra / 100));
+  const cbsFinal = aposOutra(aposRedutor(cbsBase));
+  const ibsEstFinal = aposOutra(aposRedutor(ibsEstBase));
+  const ibsMunFinal = aposOutra(aposRedutor(ibsMunBase));
+  const ibsFinal = arredondarMilesimoPp(ibsEstFinal + ibsMunFinal);
+  return { cbsBasePercent: cbsBase, redutorPercent: aplica ? a.redutorComprasPublicasPercent : 0,
+    outraReducaoPercent: outra, cbsFinalPercent: cbsFinal,
+    ibsEstadualBasePercent: ibsEstBase, ibsMunicipalBasePercent: ibsMunBase,
+    ibsEstadualFinalPercent: ibsEstFinal, ibsMunicipalFinalPercent: ibsMunFinal,
+    ibsDistritalFinalPercent: ibsFinal, ibsFinalPercent: ibsFinal,
+    totalFinalPercent: arredondarMilesimoPp(cbsFinal + ibsFinal),
+    importacao: importacao === true,
     excecaoArt442Par1: excecaoArt442Par1 === true, contratanteTipo,
     premissa: aplica
-      ? `Redutor de 39,7% do art. 6º${importacao ? ', inclusive por ser importação declarada' : ''}${outra > 0 ? `, cumulativo com outra redução declarada de ${outra}%` : ''}.`
+      ? `Redutor uniforme de 39,7% do art. 6º sobre CBS, IBS estadual e IBS municipal${importacao ? ', inclusive por ser importação declarada' : ''}${outra > 0 ? `, cumulativo com outra redução declarada de ${outra}% nas três parcelas` : ''}; arredondamento ao milésimo de p.p. (art. 7º).`
       : excecaoArt442Par1 === true
-        ? 'Exceção do art. 442, § 1º, declarada: sem o redutor de 39,7% do art. 6º.'
-        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º.',
+        ? 'Exceção do art. 442, § 1º, declarada: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.'
+        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.',
     fonte: FONTE_ATO_CONJUNTO_29_2026 };
 }
