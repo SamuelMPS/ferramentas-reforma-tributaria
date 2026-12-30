@@ -236,6 +236,13 @@ export function loadBases() {
     if (operacao === 'importacao') {
       const nd = curadoria.nao_decidivel.find((x) => x.id === 'importacao');
       base.naoDecidivel.push({ id: nd.id, descricao: nd.descricao, fundamento: nd.fundamento });
+      // Ato Conjunto RFB/CGIBS nº 19/2026: a consulta é de enquadramento por
+      // NCM; a composição da base de importação não é calculada aqui.
+      base.naoDecidivel.push({
+        id: 'base-importacao-ato-19-2026',
+        descricao: 'Base de CBS/IBS na importação de bens materiais não é composta nesta consulta: também integram a base, quando incidentes até a liberação, as taxas de avaliação da conformidade e de serviços metrológicos (Lei nº 9.933/1999, arts. 3º-A e 11), a TFPC do Exército (Lei nº 10.834/2003), a TCIF e a TS (Lei nº 13.451/2017) e as taxas de fiscalização, classificação e inspeção de produtos vegetais e outros de interesse agropecuário (Decreto-Lei nº 1.899/1981, art. 1º), com rateio sem individualização por item e informação em DUIMP/DIR. Informe a base já composta.',
+        fundamento: 'Ato Conjunto RFB/CGIBS nº 19/2026'
+      });
     }
     // Exclusão de vínculo genérico não aparece se o mesmo item casou por
     // prefixo explícito mais específico (ex.: cogumelo VII-14 via 07095).

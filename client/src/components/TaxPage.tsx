@@ -963,6 +963,13 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
                         />
                         Produto importado (alíquota interestadual 4%)
                       </label>
+                      {compInput.isImportado && (
+                        <span className="field-hint">
+                          Isso é só o ICMS interestadual. A base de CBS/IBS na importação de bens
+                          (taxas do Ato Conjunto RFB/CGIBS nº 19/2026, informadas em DUIMP/DIR)
+                          não é calculada aqui; informe a base já composta.
+                        </span>
+                      )}
                     </div>
                   )}
                 </>

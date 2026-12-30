@@ -137,6 +137,14 @@ export const InicioPage: React.FC<{ onNavigate: (d: Destination) => void }> = ({
             aplicada. As notas acompanham resultado e impressão/PDF.
           </li>
           <li>
+            Importação, serviços financeiros importados e seguros: a base de
+            CBS/IBS na importação de bens (taxas do Ato Conjunto RFB/CGIBS
+            nº 19/2026, informadas em DUIMP/DIR), a margem presumida de
+            serviço financeiro importado (Ato nº 14/2026) e a base de seguros
+            com receitas de ativos garantidores (Ato nº 23/2026, via DeRE)
+            não são calculadas aqui; informe a base já apurada.
+          </li>
+          <li>
             Alíquotas de anos futuros são estimativas de referência quando a norma
             ainda não fixou o valor; a tela diz quando é estimativa.
           </li>

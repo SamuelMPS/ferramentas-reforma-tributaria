@@ -54,6 +54,17 @@ export const ALIQUOTAS_2027_ATO29 = {
   fonte: FONTE_ATO_CONJUNTO_29_2026
 };
 
+// Limites declarados (Atos Conjuntos RFB/CGIBS nº 14, 19 e 23/2026): esta
+// ferramenta não compõe base de importação de bens, não apura margem
+// presumida de serviço financeiro importado nem base de seguros. Só devolve
+// alíquota (agregada do Ato nº 29/2026) e redutor; a base é a informada.
+export const NOTA_LIMITE_BASE_IMPORTACAO_ATO19 =
+  'Base de CBS/IBS na importação de bens materiais não é composta aqui: também integram a base, quando incidentes até a liberação, as taxas de avaliação da conformidade e de serviços metrológicos (Lei nº 9.933/1999, arts. 3º-A e 11), a TFPC do Exército (Lei nº 10.834/2003), a TCIF e a TS (Lei nº 13.451/2017) e as taxas de fiscalização, classificação e inspeção de produtos vegetais e outros de interesse agropecuário (Decreto-Lei nº 1.899/1981, art. 1º), com rateio sem individualização por item e informação em DUIMP/DIR (Ato Conjunto RFB/CGIBS nº 19/2026). Informe a base já composta.';
+export const NOTA_LIMITE_MARGEM_FINANCEIRA_IMPORTADA_ATO14 =
+  'Margem presumida na importação de serviços financeiros por margem não é apurada aqui (Ato Conjunto RFB/CGIBS nº 14/2026, efeitos desde 01/01/2027): sobre a receita do fornecedor no exterior, crédito/títulos 15%, arrendamento mercantil financeiro 65%, securitização/faturização 40%, seguros privados 42%, previdência/seguro de vida com sobrevivência 21% e capitalização 37%. A alíquota agregada incide sobre a base própria do regime, informada por quem usa.';
+export const NOTA_LIMITE_SEGUROS_ATO23 =
+  'Base de seguros de ramos elementares e de pessoas sem cobertura por sobrevivência não é apurada aqui: as receitas financeiras de ativos garantidores de provisões técnicas entram na base na proporção dos períodos como garantidor sobre o total de períodos de detenção, desde 01/01/2027, informadas em evento específico da DeRE (Ato Conjunto RFB/CGIBS nº 23/2026). Informe a base já apurada.';
+
 function num(v, fallback = 0) {
   if (v === null || v === undefined || v === '') return fallback;
   const n = Number(String(v).replace(',', '.'));
@@ -104,8 +115,10 @@ export function aliquotaAgregada2027(regime) {
     throw new Error(`Regime agregado de 2027 não parametrizado: ${regime}. Regimes do art. 5º: ${Object.keys(ALIQUOTAS_2027_ATO29.agregadas).join(', ')}.`);
   }
   const soma = arredondarMilesimoPp(item.cbsPercent + item.ibsEstadualPercent + item.ibsMunicipalPercent);
+  const financeiro = regime === 'servicosFinanceiros' || regime === 'servicosFinanceirosComIss';
   return { regime, ...item, somaComponentesPercent: soma, fonte: FONTE_ATO_CONJUNTO_29_2026,
-    premissa: 'Alíquota agregada do art. 5º aplicada sobre a base própria do regime, declarada por quem usa; enquadramento não é presumido.' };
+    premissa: 'Alíquota agregada do art. 5º aplicada sobre a base própria do regime, declarada por quem usa; enquadramento não é presumido.'
+      + (financeiro ? ` ${NOTA_LIMITE_MARGEM_FINANCEIRA_IMPORTADA_ATO14} ${NOTA_LIMITE_SEGUROS_ATO23}` : '') };
 }
 
 // Ajuste proporcional do regime diferenciado/específico ANTES de outra
@@ -185,10 +198,11 @@ export function redutorComprasPublicas2027({ cbsPercent = null, leiEspecificaPer
     totalFinalPercent: arredondarMilesimoPp(cbsFinal + ibsFinal),
     importacao: importacao === true,
     excecaoArt442Par1: excecaoArt442Par1 === true, contratanteTipo,
-    premissa: aplica
+    premissa: (aplica
       ? `Redutor uniforme de 39,7% do art. 6º sobre CBS, IBS estadual e IBS municipal${importacao ? ', inclusive por ser importação declarada' : ''}${outra > 0 ? `, cumulativo com outra redução declarada de ${outra}% nas três parcelas` : ''}; arredondamento ao milésimo de p.p. (art. 7º).`
       : excecaoArt442Par1 === true
         ? 'Exceção do art. 442, § 1º, declarada: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.'
-        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.',
+        : 'Contratante declarado fora da administração direta, autarquias e fundações: sem o redutor de 39,7% do art. 6º sobre CBS e IBS.')
+      + (importacao ? ` ${NOTA_LIMITE_BASE_IMPORTACAO_ATO19}` : ''),
     fonte: FONTE_ATO_CONJUNTO_29_2026 };
 }

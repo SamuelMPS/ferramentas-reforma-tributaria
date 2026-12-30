@@ -147,6 +147,32 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
   são os valores originais da LC 214/2025, sujeitos à atualização pelo
   IPCA (Ato nº 13), sem correção aplicada nem confirmada. As notas
   acompanham o resultado, a impressão/PDF e o resumo salvo.
+- **Importação, serviços financeiros importados e seguros (Atos
+  Conjuntos RFB/CGIBS nº 14, 19 e 23/2026)**: não há calculadora desses
+  temas aqui. A base de CBS/IBS na importação de bens materiais não é
+  composta: também integram a base, quando incidentes até a liberação,
+  as taxas de avaliação da conformidade e de serviços metrológicos
+  (Lei nº 9.933/1999, arts. 3º-A e 11), a TFPC do Exército
+  (Lei nº 10.834/2003), a TCIF e a TS (Lei nº 13.451/2017) e as taxas de
+  fiscalização, classificação e inspeção de produtos vegetais e outros
+  de interesse agropecuário (Decreto-Lei nº 1.899/1981, art. 1º), com
+  rateio sem individualização por item e informação em DUIMP/DIR
+  (Ato nº 19/2026) — a consulta NCM de importação, o redutor de compras
+  públicas com importação declarada e a tela declaram isso, e a base
+  entra já composta. A margem presumida na importação de serviços
+  financeiros por margem não é apurada (Ato nº 14/2026, efeitos desde
+  01/01/2027: sobre a receita do fornecedor no exterior,
+  crédito/títulos 15%, arrendamento mercantil financeiro 65%,
+  securitização/faturização 40%, seguros privados 42%,
+  previdência/seguro de vida com sobrevivência 21% e capitalização
+  37%); só consta a alíquota agregada de serviços financeiros do
+  Ato nº 29/2026, sobre a base própria informada. A base de seguros de
+  ramos elementares e de pessoas sem cobertura por sobrevivência também
+  não é apurada: as receitas financeiras de ativos garantidores de
+  provisões técnicas entram na base na proporção dos períodos como
+  garantidor sobre o total de períodos de detenção, desde 01/01/2027,
+  informadas em evento específico da DeRE (Ato nº 23/2026) — informe a
+  base já apurada.
 - Alíquota de ano futuro é **estimativa de referência** quando a
   norma ainda não fixou o valor; a tela rotula quando é estimativa.
 - Premissa não é presumida: crédito, RBT12, enquadramento e condição
