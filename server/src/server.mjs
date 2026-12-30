@@ -18,6 +18,7 @@ import {
   fmtMoney
 } from './engines.mjs';
 import { moneyToDecimalString, parseMoneyToCents, parsePercent } from './money.mjs';
+import { calcularCreditoPresumido2027 } from './credito-presumido-2027.mjs';
 import { validarBackupImport } from './backup.mjs';
 
 // Dinheiro gravado em coluna TEXT "0.00" a partir de centavos inteiros;
@@ -202,7 +203,8 @@ export async function createAppServer({ dbPath, baseServicosPath } = {}) {
       ]);
       const ROTAS_CALC = new Set([
         '/api/calc/comparison', '/api/calc/simples-2027',
-        '/api/calc/real-estate', '/api/calc/contract-rebalance'
+        '/api/calc/real-estate', '/api/calc/contract-rebalance',
+        '/api/calc/credito-presumido-2027'
       ]);
       if (pathname.startsWith('/api/catalogs/') && !(method === 'GET' && (ROTAS_CATALOGO.has(pathname) || /^\/api\/catalogs\/ncm\/[0-9.]{8,10}$/.test(pathname)))) {
         return sendError(res, 404, 'Endpoint não encontrado.');
@@ -490,6 +492,22 @@ export async function createAppServer({ dbPath, baseServicosPath } = {}) {
         const body = await readJsonBody(req);
         try {
           return sendJson(res, 200, rebalanceContract(body));
+        } catch (err) {
+          return sendError(res, 400, err.message);
+        }
+      }
+
+      // Crédito presumido 2027: só com enquadramento declarado pelo
+      // cliente; sem declaração o módulo devolve nao_declarado, sem
+      // presumir enquadramento nem percentual vindo do cliente.
+      if (method === 'POST' && pathname === '/api/calc/credito-presumido-2027') {
+        const body = await readJsonBody(req);
+        try {
+          return sendJson(res, 200, calcularCreditoPresumido2027({
+            valorOperacao: body.valorOperacao,
+            enquadramentoDeclarado: body.enquadramentoDeclarado,
+            ano: body.ano
+          }));
         } catch (err) {
           return sendError(res, 400, err.message);
         }

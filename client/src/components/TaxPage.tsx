@@ -166,6 +166,11 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
   });
   const [reResult, setReResult] = useState<any>(null);
 
+  // Crédito presumido 2027: enquadramento começa vazio (não declarado —
+  // não calcula); nenhuma pré-seleção.
+  const [cpInput, setCpInput] = useState({ valorOperacao: '', enquadramentoDeclarado: '' });
+  const [cpResult, setCpResult] = useState<any>(null);
+
   // Catálogos
   const [catType, setCatType] = useState<'nbs' | 'ncm' | 'lc116'>('nbs');
   const [catQuery, setCatQuery] = useState('');
@@ -578,6 +583,27 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
     } finally { setLoading(null); }
   };
 
+  const runCreditoPresumido = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    setError(null);
+    setLoading('credito-presumido');
+    try {
+      const valor = parseMoney(cpInput.valorOperacao) ?? 0;
+      if (!(valor > 0)) throw new Error('Informe o valor da operação para o crédito presumido de 2027.');
+      const data = await api('/api/calc/credito-presumido-2027', {
+        method: 'POST',
+        body: JSON.stringify({
+          valorOperacao: valor,
+          enquadramentoDeclarado: cpInput.enquadramentoDeclarado || undefined,
+          ano: 2027
+        })
+      });
+      setCpResult(data);
+    } catch (err: any) {
+      setError(err.message);
+    } finally { setLoading(null); }
+  };
+
   const searchCatalog = async (q = catQuery, t = catType) => {
     setLoading('consulta');
     try {
@@ -597,6 +623,12 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
   const maxBar = compResult
     ? Math.max(compResult.current.totalTributos, compResult.reform.cargaTotalTransicao, 1)
     : 1;
+
+  // Percentual com até 3 casas (ex.: IBS 0,054% do crédito presumido).
+  const pct3 = (v: number | null | undefined) =>
+    v === null || v === undefined
+      ? '—'
+      : `${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}%`;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -1486,6 +1518,107 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
               )}
             </div>
           )}
+
+          {/* Crédito presumido 2027 — só com enquadramento declarado */}
+          <form className="card" onSubmit={runCreditoPresumido} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <h2 style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 10 }}><Calculator size={24} aria-hidden="true" /> Crédito presumido de CBS/IBS em 2027 (compra de TAC/MEI ou produtor rural)</h2>
+            <p className="field-hint" role="note" style={{ margin: 0 }}>
+              Crédito do adquirente em 2027, pela fórmula CP = (VO × C) / (1 + C) em cada tributo.
+              O enquadramento do fornecedor entra declarado por você: sem declaração, nada é
+              presumido e nada é calculado.
+            </p>
+            <div className="grid-3">
+              <div className="field">
+                <label htmlFor="cp-valor">Valor da operação (R$) *</label>
+                <input id="cp-valor" type="text" inputMode="decimal" placeholder="Ex.: 10000"
+                  value={cpInput.valorOperacao}
+                  onChange={(e) => setCpInput({ ...cpInput, valorOperacao: sanitizeMoneyInput(e.target.value) })} />
+              </div>
+              <div className="field">
+                <label htmlFor="cp-enquadramento">Enquadramento declarado do fornecedor</label>
+                <select id="cp-enquadramento" value={cpInput.enquadramentoDeclarado}
+                  onChange={(e) => setCpInput({ ...cpInput, enquadramentoDeclarado: e.target.value })}>
+                  <option value="">Não declarado — não calcula</option>
+                  <option value="tac_mei">TAC/MEI (Portaria MF/CGIBS nº 16/2026)</option>
+                  <option value="rural_grupo_1">Produtor rural — grupo 1 (Portaria MF/CGIBS nº 17/2026)</option>
+                  <option value="rural_grupo_2">Produtor rural — grupo 2 (Portaria MF/CGIBS nº 17/2026)</option>
+                  <option value="rural_grupo_3">Produtor rural — grupo 3 (Portaria MF/CGIBS nº 17/2026)</option>
+                  <option value="rural_grupo_4">Produtor rural — grupo 4 (Portaria MF/CGIBS nº 17/2026)</option>
+                  <option value="rural_integrado">Produtor rural — integrado (Portaria MF/CGIBS nº 17/2026)</option>
+                  <option value="rural_geral">Produtor rural — geral (Portaria MF/CGIBS nº 17/2026)</option>
+                </select>
+                <span className="field-hint">Começa sem declaração de propósito: escolha só o enquadramento que você confirma.</span>
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button className="btn btn-primary" type="submit" disabled={loading === 'credito-presumido'} aria-busy={loading === 'credito-presumido'}>
+                <Calculator size={16} />
+                {loading === 'credito-presumido' ? 'Calculando…' : 'Calcular crédito presumido 2027'}
+              </button>
+            </div>
+            {cpResult && !cpResult.calculado && (
+              <div className="plain-summary" role="status">
+                <strong>Não calculado:</strong>{' '}
+                {cpResult.estado === 'nao_declarado'
+                  ? 'enquadramento não declarado — nenhum crédito presumido foi calculado e nenhum enquadramento foi presumido.'
+                  : 'os percentuais parametrizados são de 2027; fora de 2027 nada é calculado.'}
+                {(cpResult.observacoes || []).map((obs: string, i: number) => (
+                  <div key={i} className="field-hint">{obs}</div>
+                ))}
+              </div>
+            )}
+            {cpResult && cpResult.calculado && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} aria-live="polite">
+                <div className="plain-summary" role="status">
+                  <strong>Em resumo:</strong> na compra de {brl(cpResult.valorOperacao)} com
+                  enquadramento declarado de <strong>{cpResult.rotuloEnquadramento}</strong>, o
+                  crédito presumido do adquirente em 2027 é de {brl(cpResult.creditoTotal)} —
+                  método: {cpResult.metodo}; percentuais CBS {pct3(cpResult.cbsPercent)} e
+                  IBS {pct3(cpResult.ibsPercent)}; fórmula {cpResult.formula};
+                  fonte: {cpResult.fonte}.
+                </div>
+                <div className="grid-3">
+                  <div className="kpi-card">
+                    <div className="kpi-label">Crédito presumido de CBS ({pct3(cpResult.cbsPercent)})</div>
+                    <div className="kpi-value">{brl(cpResult.creditoCbs)}</div>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Crédito presumido de IBS ({pct3(cpResult.ibsPercent)})</div>
+                    <div className="kpi-value">{brl(cpResult.creditoIbs)}</div>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Crédito presumido total</div>
+                    <div className="kpi-value">{brl(cpResult.creditoTotal)}</div>
+                  </div>
+                </div>
+                {cpResult.memoriaCalculo?.length > 0 && (
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Etapa (crédito presumido 2027)</th>
+                          <th>Fórmula</th>
+                          <th style={{ textAlign: 'right' }}>Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cpResult.memoriaCalculo.map((m: any, i: number) => (
+                          <tr key={i}>
+                            <td style={{ fontWeight: 600 }}>{m.label}</td>
+                            <td className="tnum" style={{ fontSize: 12, color: 'var(--on-surface-variant)' }}>{m.formula}</td>
+                            <td className="tnum" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{brl(m.valor)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {(cpResult.observacoes || []).map((obs: string, i: number) => (
+                  <div key={i} className="field-hint">{obs}</div>
+                ))}
+              </div>
+            )}
+          </form>
         </>
       )}
 
