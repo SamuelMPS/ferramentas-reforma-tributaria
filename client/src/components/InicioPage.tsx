@@ -145,6 +145,21 @@ export const InicioPage: React.FC<{ onNavigate: (d: Destination) => void }> = ({
             não são calculadas aqui; informe a base já apurada.
           </li>
           <li>
+            Documento fiscal e recolhimento não são modelados: sem emissão,
+            validação de XML/leiaute ou split payment — NT SE/CGNFS-e nº 008
+            v1.03 da NFS-e (Ato Técnico Conjunto nº 15/2026), NT 2025.002-RTC
+            v1.61 da NF-e/NFC-e (nº 16/2026) e manuais/OpenAPI do split
+            payment (nº 17/2026) não são usados, e os 18 documentos do Ato
+            Conjunto RFB/CGIBS nº 12/2026 (208 artigos, até a NF-e ABI
+            modelo 77) não são emitidos aqui. Obrigatoriedade de DF-e a
+            partir de 01/03/2027 (Ato nº 27/2026) para bens imateriais fora
+            da LC 116/2003 e sem ICMS, condomínio edilício, locações e
+            Simples Nacional sem regime regular. Recolhimento transitório
+            de janeiro a outubro de 2027 (Ato nº 15/2026) não é calculado;
+            janeiro/fevereiro de 2027 aqui é carga/regime, não vencimento
+            nem documento.
+          </li>
+          <li>
             Alíquotas de anos futuros são estimativas de referência quando a norma
             ainda não fixou o valor; a tela diz quando é estimativa.
           </li>

@@ -115,7 +115,8 @@ export const ContractPage: React.FC<{ activeCompany?: Company | null; profile?: 
         i.totalOriginal,
         i.totalReequilibrado,
         i.totalComIndice
-      ])
+      ]),
+      ...(result.observacoesLegais || []).map((o: string) => ['Observação', o])
     ];
     const csv = rows.map((r) => r.join(';')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
