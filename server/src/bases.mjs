@@ -505,6 +505,10 @@ export function loadBases() {
           ? 'Contrato antigo declarado: avaliar a opção de 3,65% do art. 487 nas condições dele, em vez do regime geral com redução de 70% + redutor social.'
           : contratoAntigo === false ? 'Sem contrato antigo declarado: opção de 3,65% (art. 487) não indicada pelas respostas.' : 'Contrato antigo não informado: opção de 3,65% (art. 487) não avaliada.',
         estimativa, incertezas,
+        notasLimite: [
+          'Limite de receita testado em R$ 240 mil, valor original da LC 214/2025, sujeito à atualização pelo IPCA (Ato Conjunto RFB/CGIBS nº 13/2026); nenhuma correção foi aplicada nem confirmada neste teste. O redutor social de R$ 600 da estimativa também é o valor original, sujeito ao mesmo IPCA.',
+          'Estimativa sobre o aluguel informado: locação/cessão/arrendamento não oneroso ou abaixo do mercado tem base por percentual mensal do valor de referência do CIB (Ato Conjunto RFB/CGIBS nº 25/2026: residencial 0,35%–0,80%; não residencial 0,45%–1,00%; rural 0,30%–0,65%), não aplicada aqui. A locação do art. 463 da LC 214/2025 também não é aplicada nesta estimativa.'
+        ],
         aviso: 'Teste orientativo a partir das suas respostas, sem salvar dado pessoal. Não é parecer; confirme com contador antes de se cadastrar/emitir.'
       };
     }
@@ -529,6 +533,9 @@ export function loadBases() {
       fundamento: pf.fundamento_venda,
       reducaoPercent: contribuinte ? 50 : null,
       nota: 'Se contribuinte: redução de 50% (art. 261) sobre a base após o redutor de ajuste (art. 257). ITBI e IR sobre ganho de capital continuam e são calculados à parte.',
+      notasLimite: [
+        'Este teste não calcula o redutor de ajuste: a estimativa de valor de mercado do imóvel sem valor de referência em 31/12/2026 para o redutor inicial (Ato Conjunto RFB/CGIBS nº 11/2026), a alocação de créditos por empreendimento/CIB-Obra e a vedação de crédito das contrapartidas do redutor (Ato nº 20/2026) e o recálculo do redutor estimado na conclusão da obra e anual pelo IPCA (Ato nº 21/2026) ficam fora. Os redutores sociais de R$ 100 mil e R$ 30 mil são valores originais da LC 214/2025, sujeitos à atualização pelo IPCA (Ato nº 13/2026), sem correção aplicada nem confirmada aqui. O parcelamento do solo do art. 462 da LC 214/2025 também não é aplicado neste teste.'
+      ],
       incertezas,
       aviso: 'Teste orientativo a partir das suas respostas, sem salvar dado pessoal. Não é parecer; confirme com contador antes de vender.'
     };

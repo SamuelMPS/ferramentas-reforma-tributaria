@@ -129,6 +129,24 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
   mostra a quarentena quando ela afeta o resultado.
 - **Imóveis fora do RET**: IRPJ e CSLL não entram no total da
   calculadora de imóveis (o aviso aparece no resultado).
+- **Imóveis/locação (Atos Conjuntos RFB/CGIBS de dezembro/2026)**: a
+  calculadora **não aplica** o parcelamento do solo do art. 462 nem a
+  locação/cessão/arrendamento do art. 463 da LC 214/2025 — as alíquotas
+  agregadas desses regimes só constam da tabela do Ato nº 29/2026. O
+  redutor de ajuste só entra pelo valor informado: a estimativa de valor
+  de mercado sem valor de referência em 31/12/2026 (Ato nº 11), a
+  alocação de créditos por empreendimento/CIB-Obra e a vedação de
+  crédito das contrapartidas (Ato nº 20) e o recálculo do redutor
+  estimado na conclusão da obra e anual pelo IPCA (Ato nº 21) não são
+  calculados. A locação é calculada sobre o valor informado: locação/
+  cessão/arrendamento não oneroso ou abaixo do mercado tem base por
+  percentual mensal do valor de referência do CIB (Ato nº 25:
+  residencial 0,35%–0,80%; não residencial 0,45%–1,00%; rural
+  0,30%–0,65%), não aplicada. Redutores sociais fixos (R$ 100 mil /
+  R$ 30 mil / R$ 600) e o limite de receita da pessoa física (R$ 240 mil)
+  são os valores originais da LC 214/2025, sujeitos à atualização pelo
+  IPCA (Ato nº 13), sem correção aplicada nem confirmada. As notas
+  acompanham o resultado, a impressão/PDF e o resumo salvo.
 - Alíquota de ano futuro é **estimativa de referência** quando a
   norma ainda não fixou o valor; a tela rotula quando é estimativa.
 - Premissa não é presumida: crédito, RBT12, enquadramento e condição

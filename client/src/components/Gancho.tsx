@@ -244,6 +244,12 @@ const PortaPf: React.FC = () => {
 
   return (
     <section aria-label="Pessoa física locador ou vendedor">
+      <p className="field-hint" role="note">
+        Limites: o limite de R$ 240 mil e o redutor social de R$ 600 são valores originais da
+        LC 214/2025, sujeitos ao IPCA do Ato Conjunto RFB/CGIBS nº 13/2026 sem correção aplicada;
+        a base da locação não onerosa ou abaixo do mercado (Ato nº 25/2026) e a locação do
+        art. 463 não são aplicadas na estimativa. As notas completas acompanham o resultado.
+      </p>
       <div className="gancho-chips" role="group" aria-label="Tipo de operação">
         <button type="button" className={`demo-choice-btn ${tipo === 'locacao' ? 'active' : ''}`} onClick={() => setTipo('locacao')}>Alugo imóveis</button>
         <button type="button" className={`demo-choice-btn ${tipo === 'venda' ? 'active' : ''}`} onClick={() => setTipo('venda')}>Vendo imóveis</button>
@@ -292,6 +298,9 @@ const PortaPf: React.FC = () => {
                 {resultado.estimativa.valorMensalEstimado != null
                   ? ` = ${brl(resultado.estimativa.valorMensalEstimado)}/mês à alíquota informada.`
                   : '. Informe a alíquota-padrão para fechar o valor — ela não é presumida.'}</p>
+            )}
+            {resultado.notasLimite?.length > 0 && (
+              <><h4>Limites desta conta</h4><ul>{resultado.notasLimite.map((n: string) => <li key={n}>{n}</li>)}</ul></>
             )}
             {resultado.incertezas?.length > 0 && (
               <><h4>Incertezas declaradas</h4><ul>{resultado.incertezas.map((i: string) => <li key={i}>{i}</li>)}</ul></>

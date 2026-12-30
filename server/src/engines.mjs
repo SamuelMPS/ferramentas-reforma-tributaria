@@ -1402,8 +1402,10 @@ export function calculateRealEstateReform(input, rtcTables) {
   if (ano >= 2028) observacoesLegais.push(`Alíquota de ${ano} é estimativa de referência; a Resolução do Senado nº 61/2026 vale só para 2027.`);
   if (janFev27) observacoesLegais.push(AVISO_JAN_FEV_2027);
   if (ano === 2026) observacoesLegais.push('2026 é ano-teste: cobrança de CBS/IBS dispensada (art. 348); imóveis seguem o regime atual neste resultado.');
-  observacoesLegais.push('Redutores sociais nos valores originais da LC 214/2025 (R$ 100 mil / R$ 30 mil / R$ 600), sem correção pelo IPCA confirmada até 22/12/2026.');
+  observacoesLegais.push('Redutores sociais fixos nos valores originais da LC 214/2025 (R$ 100 mil / R$ 30 mil / R$ 600), sujeitos à atualização pelo IPCA (Ato Conjunto RFB/CGIBS nº 13/2026); nenhuma correção foi aplicada nem confirmada nesta conta.');
+  observacoesLegais.push('Esta calculadora não aplica o parcelamento do solo do art. 462 nem a locação/cessão/arrendamento do art. 463 da LC 214/2025: as alíquotas agregadas desses regimes só constam da tabela do Ato Conjunto RFB/CGIBS nº 29/2026. Aqui, venda e locação seguem o regime geral imobiliário ou o RET declarado.');
   if (operationType === 'LOCACAO') {
+    observacoesLegais.push('Locação calculada sobre o valor informado: locação/cessão/arrendamento não oneroso ou abaixo do mercado tem base por percentual mensal do valor de referência do CIB (Ato Conjunto RFB/CGIBS nº 25/2026: residencial 0,35%–0,80%; não residencial 0,45%–1,00%; rural 0,30%–0,65%), que esta calculadora não aplica.');
     observacoesLegais.push('Locação de até 90 dias pode seguir a regra de hotelaria; contrato antigo (até a publicação da LC 214/2025) pode ter opção de 3,65% sobre a receita bruta (art. 487). Nenhuma das duas foi aplicada sem declaração.');
   }
   const itbiMunicipal = operationType === 'VENDA' ? roundMoney((valorOperacao * maxZero(input.aliquotaItbiPercent ?? 0)) / 100) : 0;
@@ -1455,6 +1457,7 @@ export function calculateRealEstateReform(input, rtcTables) {
 
   const redutorAjuste = operationType === 'VENDA' ? roundMoney(maxZero(input.redutorAjuste)) : 0;
   if (operationType === 'VENDA' && input.redutorAjuste == null) observacoesLegais.push('Redutor de ajuste em R$ 0,00 por não informado (custo/valor de aquisição dedutível); informe-o se existir.');
+  if (operationType === 'VENDA') observacoesLegais.push('Redutor de ajuste só entra pelo valor informado: a estimativa de valor de mercado do imóvel sem valor de referência em 31/12/2026 para o redutor inicial (Ato Conjunto RFB/CGIBS nº 11/2026), a alocação de créditos por empreendimento/CIB-Obra e a vedação de crédito das contrapartidas do redutor (Ato nº 20/2026) e o recálculo do redutor estimado na conclusão da obra e anual pelo IPCA (Ato nº 21/2026) não são calculados aqui.');
   observacoesLegais.push('Limite declarado: fora do RET, IRPJ e CSLL sobre a operação imobiliária NÃO estão incluídos neste total (só IBS/CBS e, se informado, ITBI). No RET, os percentuais de IRPJ/CSLL aparecem separados.');
   // D11: redutor de R$ 600 é só da locação RESIDENCIAL (art. 260). Comercial,
   // usado/comercial ou tipo não declarado: sem redutor, declarado.

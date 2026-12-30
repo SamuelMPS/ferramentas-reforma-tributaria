@@ -128,6 +128,15 @@ export const InicioPage: React.FC<{ onNavigate: (d: Destination) => void }> = ({
             imóveis (o aviso aparece no resultado).
           </li>
           <li>
+            Imóveis/locação: a calculadora não aplica o parcelamento do solo do
+            art. 462 nem a locação/cessão/arrendamento do art. 463 da LC 214/2025.
+            Redutor de ajuste só pelo valor informado (Atos Conjuntos RFB/CGIBS
+            nº 11, 20 e 21/2026 não calculados), base da locação não onerosa ou
+            abaixo do mercado do Ato nº 25/2026 não aplicada e redutores sociais
+            nos valores originais, sujeitos ao IPCA do Ato nº 13/2026 sem correção
+            aplicada. As notas acompanham resultado e impressão/PDF.
+          </li>
+          <li>
             Alíquotas de anos futuros são estimativas de referência quando a norma
             ainda não fixou o valor; a tela diz quando é estimativa.
           </li>

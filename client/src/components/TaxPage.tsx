@@ -350,7 +350,7 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
         transitionYear: Number(reInput.ano), baseValue: reResult.valorOperacao,
         currentTaxTotal: reResult.itbiMunicipal, reformTaxTotal: reResult.ibsCbsLiquido,
         differenceAmount: reResult.totalTributosOperacao,
-        summaryText: `Imóvel (${reInput.operationType === 'VENDA' ? 'venda' : 'locação'}): IBS/CBS ${brl(reResult.ibsCbsLiquido)} + ITBI ${brl(reResult.itbiMunicipal)}`
+        summaryText: `Imóvel (${reInput.operationType === 'VENDA' ? 'venda' : 'locação'}): IBS/CBS ${brl(reResult.ibsCbsLiquido)} + ITBI ${brl(reResult.itbiMunicipal)} — sem arts. 462/463; limites dos Atos Conjuntos RFB/CGIBS nº 11, 13, 20, 21 e 25/2026 nas notas do resultado`
       } : null;
       if (!body) return;
       await api(`/api/companies/${activeCompany.id}/simulations`, { method: 'POST', body: JSON.stringify(body) });
@@ -1494,6 +1494,14 @@ export const TaxPage: React.FC<TaxPageProps> = ({ activeCompany, profile, didact
         <>
           <form className="card" onSubmit={runRealEstate} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 10 }}><Building size={24} aria-hidden="true" /> Operações com Imóveis (LC 214/2025) &amp; ITBI</h2>
+            <p className="field-hint" role="note" style={{ margin: 0 }}>
+              Limites desta calculadora: não aplica o parcelamento do solo do art. 462 nem a
+              locação/cessão/arrendamento do art. 463 da LC 214/2025. O redutor de ajuste só entra
+              pelo valor informado (Atos Conjuntos RFB/CGIBS nº 11, 20 e 21/2026 não são calculados),
+              a locação não onerosa ou abaixo do mercado pela base do Ato nº 25/2026 não é aplicada e
+              os redutores sociais são os valores originais, sujeitos ao IPCA do Ato nº 13/2026 sem
+              correção aplicada. As notas completas acompanham o resultado e a impressão/PDF.
+            </p>
             {activeCompany && (
               <div className="plain-summary" role="status">
                 Usando o perfil de <strong>{activeCompany.nomeFantasia || activeCompany.razaoSocial}</strong>:{' '}
