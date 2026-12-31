@@ -13,8 +13,9 @@ a ferramenta consome é uma transformação da planilha (expansão das
 mesclagens, agrupamento por par item × NBS e joins). Por isso esse
 arquivo **não vem neste repositório**: você baixa a planilha oficial e
 gera a base na sua máquina, com o gerador incluído. Sem a base gerada,
-a porta de reclassificação responde com um aviso claro e nenhum código
-é sugerido; as outras consultas e calculadoras funcionam normalmente.
+a porta de reclassificação responde avisando que a base não foi
+gerada, sem sugerir código; as outras consultas e
+calculadoras funcionam normalmente.
 
 ## Passo a passo
 

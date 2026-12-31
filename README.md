@@ -1,7 +1,7 @@
 # Ferramentas da Reforma Tributária
 
-Consultas e calculadoras locais de IBS/CBS para estudo e simulação da
-transição (cobrança a partir de **01/03/2027**), com fundamento, versão
+Consultas e calculadoras locais de IBS/CBS que fiz para estudar e
+simular a transição (cobrança a partir de **01/03/2027**), com fundamento, versão
 da fonte e limite declarado em cada resultado. Roda só na sua máquina:
 sem conta, sem e-mail, sem chave e sem enviar dado para fora.
 **Não é cobertura completa da Reforma** — o que não está modelado está
@@ -369,9 +369,9 @@ trabalho de manutenção, sem prazo.
 
 ## Estado do projeto
 
-Mantido **por hobby, sem suporte** e sem prazo de
-resposta. Não há hospedagem oficial nem canal de atendimento. Fork é
-bem-vindo; quem precisar de garantia, contrate um profissional.
+Mexo nisso por hobby, sem suporte e sem prazo de resposta. Não há
+hospedagem oficial nem canal de atendimento. Fork é bem-vindo; quem
+precisar de garantia, contrate um profissional.
 
 ## Licença e autor
 
@@ -380,8 +380,8 @@ as licenças das fontes, com o aviso MIT da Calculadora da RFB
 reproduzido integralmente no `NOTICE`.
 
 Samuel Marques Pinheiro da Silva, auditor fiscal de tributos.
-Ferramenta educacional gratuita, feita para ajudar brasileiros a se
-prepararem para a Reforma. Sem vínculo com órgão público e sem uso de
+Ferramenta educacional gratuita. Postei aqui para quem quiser usar
+e conferir. Sem vínculo com órgão público e sem uso de
 dado sigiloso: só lei, fonte oficial pública e conta aberta.
 
 
