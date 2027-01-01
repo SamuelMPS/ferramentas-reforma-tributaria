@@ -387,4 +387,4 @@ dado sigiloso: só lei, fonte oficial pública e conta aberta.
 
 ## Nota de limite — IN RFB 2.356/2026 (2026-12-26)
 
-A partir de 01/01/2027 entram em vigor as regras de retenção na fonte da **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C). Retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência no `motor-tributario-br` (`src/retencao-fonte.mjs`).
+A partir de 01/01/2027 entram em vigor as regras de retenção na fonte da **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C). Retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência no `motor-tributario-br` (`src/retencao-fonte.mjs`). Jan/fev/2027 tem dois cenários declarados, sem escolha silenciosa: manter a retenção de PIS/Cofins (pacote de 4,65% com a CSLL) enquanto CBS/IBS não cobram, ou aplicar a IN literal desde 01/01/2027, só IR e CSLL. Órgãos de estados, DF e municípios: IR obrigatório e CSLL de 1% só com convênio ativo. Aqui é só nota de limite, sem cálculo de retenção.
