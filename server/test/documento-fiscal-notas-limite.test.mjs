@@ -19,7 +19,7 @@ const confereNota = (texto) => {
   assert.match(texto, /NT 2025\.002-RTC v1\.61 da NF-e modelo 55\/NFC-e modelo 65 \(Ato Técnico Conjunto nº 16\/2026\)/);
   assert.match(texto, /split payment \(Ato Técnico Conjunto nº 17\/2026: Guia Introdutório 1\.0\.0, Manual de Integração e Documento OpenAPI 1\.2\.0/);
   assert.match(texto, /18 documentos fiscais eletrônicos do Ato Conjunto RFB\/CGIBS nº 12\/2026 \(208 artigos, da NF-e modelo 55 à NF-e ABI modelo 77, com DeRE\)/);
-  assert.match(texto, /obrigatoriedade de DF-e começa em 01\/03\/2027 nos fornecimentos de bens imateriais fora da lista da LC 116\/2003 e sem incidência de ICMS, na cobrança de taxas e receitas pelo condomínio edilício, nas locações de bens móveis e nas locações, cessões onerosas e arrendamentos de bens imóveis \(ressalvada a alínea "d" do Ato nº 4\/2026\) e para o Simples Nacional não optante pelo regime regular/);
+  assert.match(texto, /obrigatoriedade de DF-e começa em 01\/03\/2027 nos fornecimentos de bens imateriais fora da lista da LC 116\/2003 e sem incidência de ICMS, na cobrança de taxas e receitas pelo condomínio edilício, nas locações de bens móveis e nas locações, cessões onerosas e arrendamentos de bens imóveis \(ressalvados os fornecimentos da alínea "d" do inciso III do art\. 1º do Ato nº 4\/2026 \(serviços também sujeitos ao ISS, da lista da LC 116\/2003, fora das alíneas "a" a "c", com data própria\)\) e para o Simples Nacional não optante pelo regime regular/);
   assert.match(texto, /recolhimento transitório de janeiro a outubro de 2027 do Ato Conjunto RFB\/CGIBS nº 15\/2026 .* não é calculado: resultado de janeiro\/fevereiro de 2027 é de carga\/regime, não de vencimento nem de documento/);
 };
 

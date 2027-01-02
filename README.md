@@ -197,7 +197,7 @@ os passos acima, e nenhum código é sugerido. Todo o resto funciona.
   imateriais fora da lista da LC 116/2003 e sem incidência de ICMS, na
   cobrança de taxas e receitas pelo condomínio edilício, nas locações
   de bens móveis e nas locações, cessões onerosas e arrendamentos de
-  bens imóveis (ressalvada a alínea "d" do Ato nº 4/2026) e para o
+  bens imóveis (ressalvados os fornecimentos da alínea "d" do inciso III do art. 1º do Ato nº 4/2026: serviços também sujeitos ao ISS, da lista da LC 116/2003, fora das alíneas "a" a "c", com data própria) e para o
   Simples Nacional não optante pelo regime regular. O recolhimento
   transitório de janeiro a outubro de 2027 do Ato nº 15/2026 (saldo
   estimado e saldo a recolher, com prazos próprios) não é calculado:
@@ -387,4 +387,4 @@ dado sigiloso: só lei, fonte oficial pública e conta aberta.
 
 ## Nota de limite — IN RFB 2.356/2026 (2026-12-26)
 
-A partir de 01/01/2027 entram em vigor as regras de retenção na fonte da **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C). Retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência no `motor-tributario-br` (`src/retencao-fonte.mjs`). Jan/fev/2027 tem dois cenários declarados, sem escolha silenciosa: manter a retenção de PIS/Cofins (pacote de 4,65% com a CSLL) enquanto CBS/IBS não cobram, ou aplicar a IN literal desde 01/01/2027, só IR e CSLL. Órgãos de estados, DF e municípios: IR obrigatório e CSLL de 1% só com convênio ativo. Aqui é só nota de limite, sem cálculo de retenção.
+A partir de 01/03/2027 entram em vigor as regras de retenção na fonte da **IN RFB 2.356/2026** (DOU 16/12/2026, ed. extra 236-C), com vigência deslocada pela **IN RFB 2.359/2026** (30/12/2026, art. 147). Em janeiro e fevereiro de 2027 seguem as regras anteriores (IN RFB 1.234/2012 e IN SRF 459/2004), inclusive a retenção de PIS/Cofins/CSLL de 4,65% entre pessoas jurídicas — não é cenário opcional. Retenção na fonte é antecipação compensável (art. 131) e **nunca** deve ser somada à carga tributária. Implementação de referência no `motor-tributario-br` (`src/retencao-fonte.mjs`). Órgãos de estados, DF e municípios: IR obrigatório e CSLL de 1% só com convênio ativo. Aqui é só nota de limite, sem cálculo de retenção.
